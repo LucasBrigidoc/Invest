@@ -226,3 +226,119 @@ class YFinanceProvider(DataProvider):
             DataFrame with benchmark OHLCV data
         """
         return self.fetch_ohlcv(benchmark, start, end, interval)
+    
+    def fetch_vix(self, start: str, end: str) -> Dict[str, Any]:
+        """
+        Fetch VIX (volatility index) data for macro context.
+        
+        Args:
+            start: Start date
+            end: End date
+        
+        Returns:
+            Dictionary with VIX metrics
+        """
+        try:
+            vix = yf.Ticker("^VIX")
+            df = vix.history(start=start, end=end)
+            
+            if df.empty:
+                return {"current": None, "avg_20d": None, "regime": "unknown"}
+            
+            current = float(df["Close"].iloc[-1])
+            avg_20d = float(df["Close"].tail(20).mean())
+            
+            if current < 15:
+                regime = "low_fear"
+            elif current < 20:
+                regime = "normal"
+            elif current < 30:
+                regime = "elevated"
+            else:
+                regime = "high_fear"
+            
+            return {
+                "current": current,
+                "avg_20d": avg_20d,
+                "high_52w": float(df["High"].tail(252).max()) if len(df) >= 252 else float(df["High"].max()),
+                "low_52w": float(df["Low"].tail(252).min()) if len(df) >= 252 else float(df["Low"].min()),
+                "regime": regime,
+                "change_1d": float(df["Close"].pct_change().iloc[-1]) if len(df) > 1 else 0
+            }
+        except Exception as e:
+            logger.warning(f"Could not fetch VIX: {e}")
+            return {"current": None, "avg_20d": None, "regime": "unknown", "error": str(e)}
+    
+    def compare_with_benchmark(
+        self,
+        ticker_df: pd.DataFrame,
+        benchmark_df: pd.DataFrame
+    ) -> Dict[str, Any]:
+        """
+        Compare ticker performance with a benchmark.
+        
+        Args:
+            ticker_df: DataFrame with ticker data
+            benchmark_df: DataFrame with benchmark data
+        
+        Returns:
+            Dictionary with comparison metrics
+        """
+        try:
+            price_col = "Adj Close" if "Adj Close" in ticker_df.columns else "Close"
+            bench_price_col = "Adj Close" if "Adj Close" in benchmark_df.columns else "Close"
+            
+            ticker_returns = ticker_df[price_col].pct_change().dropna()
+            bench_returns = benchmark_df[bench_price_col].pct_change().dropna()
+            
+            aligned = pd.DataFrame({
+                "ticker": ticker_returns,
+                "benchmark": bench_returns
+            }).dropna()
+            
+            if len(aligned) < 20:
+                return {"error": "Insufficient data for comparison"}
+            
+            ticker_total = (1 + aligned["ticker"]).prod() - 1
+            bench_total = (1 + aligned["benchmark"]).prod() - 1
+            
+            ticker_vol = aligned["ticker"].std() * (252 ** 0.5)
+            bench_vol = aligned["benchmark"].std() * (252 ** 0.5)
+            
+            correlation = aligned["ticker"].corr(aligned["benchmark"])
+            
+            periods = {
+                "1m": 21,
+                "3m": 63,
+                "6m": 126,
+                "1y": 252
+            }
+            
+            period_returns = {}
+            for period_name, days in periods.items():
+                if len(aligned) >= days:
+                    ticker_ret = (1 + aligned["ticker"].tail(days)).prod() - 1
+                    bench_ret = (1 + aligned["benchmark"].tail(days)).prod() - 1
+                    period_returns[period_name] = {
+                        "ticker": float(ticker_ret),
+                        "benchmark": float(bench_ret),
+                        "outperformance": float(ticker_ret - bench_ret)
+                    }
+            
+            return {
+                "total_return": {
+                    "ticker": float(ticker_total),
+                    "benchmark": float(bench_total),
+                    "outperformance": float(ticker_total - bench_total)
+                },
+                "volatility": {
+                    "ticker": float(ticker_vol),
+                    "benchmark": float(bench_vol)
+                },
+                "correlation": float(correlation),
+                "period_returns": period_returns,
+                "trading_days": len(aligned)
+            }
+        except Exception as e:
+            logger.error(f"Comparison error: {e}")
+            return {"error": str(e)}
