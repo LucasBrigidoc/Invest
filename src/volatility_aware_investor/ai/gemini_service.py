@@ -79,66 +79,92 @@ class GeminiAnalysisService:
         """Check if the Gemini service is available."""
         return self.client is not None
     
+    def _safe_format(self, value: Any, format_type: str = 'str', default: str = 'N/A') -> str:
+        """Safely format a value, handling None and non-numeric types."""
+        if value is None:
+            return default
+        try:
+            if format_type == 'currency':
+                return f"${float(value):,.2f}"
+            elif format_type == 'percent':
+                return f"{float(value):.2%}"
+            elif format_type == 'percent1':
+                return f"{float(value):.1%}"
+            elif format_type == 'number':
+                return f"{float(value):.2f}"
+            elif format_type == 'number1':
+                return f"{float(value):.1f}"
+            elif format_type == 'int':
+                return f"{int(float(value)):,}"
+            else:
+                return str(value) if value else default
+        except (TypeError, ValueError):
+            return default
+    
     def _format_stock_data(self, analysis_data: Dict[str, Any]) -> str:
         """Format stock analysis data for the AI prompt."""
+        sf = self._safe_format
+        
         data_summary = f"""
 DADOS DA AÇÃO: {analysis_data.get('ticker', 'N/A')}
 
 PREÇO E SINAL:
-- Preço Atual: ${analysis_data.get('current_price', 'N/A'):.2f}
+- Preço Atual: {sf(analysis_data.get('current_price'), 'currency')}
 - Sinal de Trading: {analysis_data.get('signal', 'N/A')}
-- Tamanho da Posição Sugerida: {analysis_data.get('position_size', 0):.1%}
-- Stop Loss: ${analysis_data.get('stop_loss', 'N/A')}
-- Take Profit: ${analysis_data.get('take_profit', 'N/A')}
+- Tamanho da Posição Sugerida: {sf(analysis_data.get('position_size'), 'percent1')}
+- Stop Loss: {sf(analysis_data.get('stop_loss'), 'currency')}
+- Take Profit: {sf(analysis_data.get('take_profit'), 'currency')}
 
 INDICADORES TÉCNICOS:
 - Regime de Mercado: {analysis_data.get('regime', 'N/A')}
-- Volatilidade (20d): {analysis_data.get('volatility', 0):.2%}
-- Momentum: {analysis_data.get('momentum', 0):.2%}
-- RSI: {analysis_data.get('rsi', 50):.1f}
+- Volatilidade (20d): {sf(analysis_data.get('volatility'), 'percent')}
+- Momentum: {sf(analysis_data.get('momentum'), 'percent')}
+- RSI: {sf(analysis_data.get('rsi', 50), 'number1')}
 
 MÉTRICAS DE RISCO:
 """
         risk = analysis_data.get('risk_metrics', {})
-        data_summary += f"""- VaR 95%: {risk.get('var_95', 'N/A')}
-- Sharpe Ratio: {risk.get('sharpe_ratio', 'N/A')}
-- Sortino Ratio: {risk.get('sortino_ratio', 'N/A')}
-- Alpha: {risk.get('alpha', 'N/A')}
+        data_summary += f"""- VaR 95%: {sf(risk.get('var_95'), 'percent')}
+- Sharpe Ratio: {sf(risk.get('sharpe_ratio'), 'number')}
+- Sortino Ratio: {sf(risk.get('sortino_ratio'), 'number')}
+- Alpha: {sf(risk.get('alpha'), 'percent')}
 """
         
         fundamentals = analysis_data.get('fundamentals', {})
         data_summary += f"""
 FUNDAMENTOS:
-- Market Cap: ${fundamentals.get('market_cap', 0):,.0f}
-- P/E Ratio: {fundamentals.get('pe_ratio', 'N/A')}
-- P/B Ratio: {fundamentals.get('pb_ratio', 'N/A')}
-- Dividend Yield: {fundamentals.get('dividend_yield', 0):.2%} if isinstance(fundamentals.get('dividend_yield'), (int, float)) else 'N/A'
-- Setor: {fundamentals.get('sector', 'N/A')}
-- Indústria: {fundamentals.get('industry', 'N/A')}
-- Beta: {fundamentals.get('beta', 'N/A')}
-- Margem de Lucro: {fundamentals.get('profit_margin', 'N/A')}
-- ROE: {fundamentals.get('roe', 'N/A')}
+- Market Cap: {sf(fundamentals.get('market_cap'), 'currency')}
+- P/E Ratio: {sf(fundamentals.get('pe_ratio'), 'number')}
+- P/B Ratio: {sf(fundamentals.get('pb_ratio'), 'number')}
+- Dividend Yield: {sf(fundamentals.get('dividend_yield'), 'percent')}
+- Setor: {fundamentals.get('sector') or 'N/A'}
+- Indústria: {fundamentals.get('industry') or 'N/A'}
+- Beta: {sf(fundamentals.get('beta'), 'number')}
+- Margem de Lucro: {sf(fundamentals.get('profit_margin'), 'percent')}
+- ROE: {sf(fundamentals.get('roe'), 'percent')}
 """
         
         macro = analysis_data.get('macro_context', {})
         data_summary += f"""
 CONTEXTO MACRO:
-- VIX Atual: {macro.get('vix_current', 'N/A')}
-- VIX Média 20d: {macro.get('vix_avg_20d', 'N/A')}
-- Regime VIX: {macro.get('vix_regime', 'N/A')}
-- Regime de Mercado: {macro.get('market_regime', 'N/A')}
+- VIX Atual: {sf(macro.get('vix_current'), 'number1')}
+- VIX Média 20d: {sf(macro.get('vix_avg_20d'), 'number1')}
+- Regime VIX: {macro.get('vix_regime') or 'N/A'}
+- Regime de Mercado: {macro.get('market_regime') or 'N/A'}
 """
         
         rationale = analysis_data.get('signal_rationale', {})
         if rationale:
+            reasons = rationale.get('reasons', [])
+            reasons_str = ', '.join(reasons) if reasons else 'N/A'
             data_summary += f"""
 JUSTIFICATIVA DO SINAL:
 - Score: {rationale.get('score', 'N/A')}
-- Suporte 1: ${rationale.get('support_1', 'N/A')}
-- Resistência 1: ${rationale.get('resistance_1', 'N/A')}
-- Distância da Máxima 52s: {rationale.get('distance_to_52w_high', 0):.2%}
-- Distância da Mínima 52s: {rationale.get('distance_to_52w_low', 0):.2%}
-- Razões: {', '.join(rationale.get('reasons', []))}
+- Suporte 1: {sf(rationale.get('support_1'), 'currency')}
+- Resistência 1: {sf(rationale.get('resistance_1'), 'currency')}
+- Distância da Máxima 52s: {sf(rationale.get('distance_to_52w_high'), 'percent')}
+- Distância da Mínima 52s: {sf(rationale.get('distance_to_52w_low'), 'percent')}
+- Razões: {reasons_str}
 """
         
         profile = analysis_data.get('company_profile', {})
@@ -166,10 +192,10 @@ RECOMENDAÇÕES DE ANALISTAS:
         if targets:
             data_summary += f"""
 PREÇOS ALVO DOS ANALISTAS:
-- Atual: ${targets.get('current', 'N/A')}
-- Mínimo: ${targets.get('low', 'N/A')}
-- Máximo: ${targets.get('high', 'N/A')}
-- Médio: ${targets.get('mean', 'N/A')}
+- Atual: {sf(targets.get('current'), 'currency')}
+- Mínimo: {sf(targets.get('low'), 'currency')}
+- Máximo: {sf(targets.get('high'), 'currency')}
+- Médio: {sf(targets.get('mean'), 'currency')}
 """
         
         return data_summary
@@ -185,7 +211,10 @@ PREÇOS ALVO DOS ANALISTAS:
             Dictionary with AI-generated investment analysis and recommendations
         """
         if not self.is_available():
+            logger.warning("Gemini service not available for stock analysis")
             return None
+        
+        logger.info(f"Starting AI analysis for {analysis_data.get('ticker')}")
         
         try:
             stock_data = self._format_stock_data(analysis_data)

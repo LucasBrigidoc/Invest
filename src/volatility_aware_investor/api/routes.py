@@ -541,7 +541,7 @@ async def analyze_ticker(
             if bench_analysis:
                 benchmarks_analysis_list.append(bench_analysis)
         
-        return AnalysisResponse(
+        response = AnalysisResponse(
             ticker=ticker,
             current_price=float(current_price),
             signal=recommendation.signal.name,

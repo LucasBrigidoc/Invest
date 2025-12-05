@@ -15,6 +15,7 @@ src/volatility_aware_investor/  # Main package
   ├── backtest/                 # Backtesting engine
   ├── report/                   # Report generator
   ├── api/                      # FastAPI REST endpoints
+  ├── ai/                       # Gemini AI integration
   ├── cli/                      # Command-line interface
   └── utils/                    # Configuration and logging
 
@@ -66,6 +67,19 @@ python main.py --cli report AAPL
 - **Strategies**: Momentum + Vol Targeting, Regime-aware Ensemble
 - **Backtesting**: Transaction costs, CAGR, Sharpe, Sortino, Max DD, CVaR
 - **Reports**: Markdown with executive summary, metrics, recommendations, charts
+- **AI Analysis (Gemini)**: Intelligent investment recommendations with portfolio diversification suggestions
+
+## AI Integration (Google Gemini)
+
+The system integrates with Google Gemini AI to provide:
+
+- **Investment Recommendations**: Clear INVEST/NOT INVEST conclusion with confidence level
+- **Portfolio Strategy**: Suggested allocation and investment horizon
+- **Key Strengths & Risks**: Analysis of pros and cons based on data
+- **Complementary Stocks**: Suggestions for portfolio diversification
+- **Stock Comparison**: When benchmarks are provided, AI compares which is better for growth, income, or stability
+
+The AI analysis is automatically included in the `/analyze` endpoint response when the `GEMINI_API_KEY` secret is configured.
 
 ## Environment Variables
 
@@ -74,6 +88,7 @@ python main.py --cli report AAPL
 - `LOG_LEVEL`: Logging level (default: INFO)
 - `CACHE_ENABLED`: Enable data caching (default: true)
 - `DEFAULT_BENCHMARK`: Benchmark index (default: ^BVSP)
+- `GEMINI_API_KEY`: Google Gemini API key for AI analysis (stored in Secrets)
 
 ## Testing
 
