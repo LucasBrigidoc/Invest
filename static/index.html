@@ -1033,6 +1033,25 @@
             border-bottom: none;
         }
 
+        .comparison-category-row {
+            grid-column: 1 / -1;
+            padding: 14px 12px 8px 12px;
+            margin-top: 10px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .comparison-category-row:first-child {
+            margin-top: 0;
+        }
+
+        .comparison-category-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
         .comparison-metric-name {
             font-size: 0.85rem;
             color: #888;
@@ -1854,17 +1873,38 @@
                     container.appendChild(tabsDiv);
                     
                     const metrics = [
-                        { name: 'P/L (P/E)', main: mainFund.pe_ratio, bench: bench.pe_ratio, format: 'number', higherIsBetter: false },
-                        { name: 'P/VP (P/B)', main: mainFund.pb_ratio, bench: bench.pb_ratio, format: 'number', higherIsBetter: false },
-                        { name: 'ROE', main: mainFund.roe, bench: bench.roe, format: 'percent', higherIsBetter: true },
-                        { name: 'Margem Liquida', main: mainFund.profit_margin, bench: bench.profit_margin, format: 'percent', higherIsBetter: true },
-                        { name: 'EBITDA', main: mainFund.ebitda, bench: bench.ebitda, format: 'cap', higherIsBetter: true },
-                        { name: 'Dividend Yield', main: mainFund.dividend_yield, bench: bench.dividend_yield, format: 'percent', higherIsBetter: true },
-                        { name: 'Beta', main: mainFund.beta, bench: bench.beta, format: 'number', higherIsBetter: false },
-                        { name: 'Market Cap', main: mainFund.market_cap, bench: bench.market_cap, format: 'cap', higherIsBetter: true },
-                        { name: 'Sharpe Ratio', main: mainRisk.sharpe_ratio, bench: bench.sharpe_ratio, format: 'number', higherIsBetter: true },
-                        { name: 'Sortino Ratio', main: mainRisk.sortino_ratio, bench: bench.sortino_ratio, format: 'number', higherIsBetter: true },
-                        { name: 'Retorno Total', main: data.comparison?.total_return_ticker, bench: bench.total_return, format: 'percent', higherIsBetter: true },
+                        { category: 'VALUATION (Valor)', name: null },
+                        { name: 'P/L (P/E)', main: mainFund.pe_ratio, bench: bench.pe_ratio, format: 'number', higherIsBetter: false, tooltip: 'Preco/Lucro - Quanto menor, mais barato' },
+                        { name: 'P/E Forward', main: mainFund.forward_pe, bench: bench.pe_ratio, format: 'number', higherIsBetter: false, tooltip: 'P/E projetado para o futuro' },
+                        { name: 'P/VP (P/B)', main: mainFund.pb_ratio, bench: bench.pb_ratio, format: 'number', higherIsBetter: false, tooltip: 'Preco/Valor Patrimonial' },
+                        { name: 'Market Cap', main: mainFund.market_cap, bench: bench.market_cap, format: 'cap', higherIsBetter: true, tooltip: 'Valor de mercado da empresa' },
+                        
+                        { category: 'CRESCIMENTO (Growth)', name: null },
+                        { name: 'Cresc. Receita', main: mainFund.revenue_growth, bench: null, format: 'percent', higherIsBetter: true, tooltip: 'Crescimento da receita ano a ano' },
+                        { name: 'Momentum', main: data.momentum, bench: bench.momentum, format: 'percent', higherIsBetter: true, tooltip: 'Variacao de preco nos ultimos 21 dias' },
+                        
+                        { category: 'RENTABILIDADE (Profitability)', name: null },
+                        { name: 'ROE', main: mainFund.roe, bench: bench.roe, format: 'percent', higherIsBetter: true, tooltip: 'Retorno sobre Patrimonio Liquido' },
+                        { name: 'Margem Liquida', main: mainFund.profit_margin, bench: bench.profit_margin, format: 'percent', higherIsBetter: true, tooltip: 'Lucro Liquido / Receita' },
+                        { name: 'EBITDA', main: mainFund.ebitda, bench: bench.ebitda, format: 'cap', higherIsBetter: true, tooltip: 'Lucro antes de juros, impostos, depreciacao' },
+                        
+                        { category: 'DIVIDENDOS', name: null },
+                        { name: 'Dividend Yield', main: mainFund.dividend_yield, bench: bench.dividend_yield, format: 'percent', higherIsBetter: true, tooltip: 'Dividendos pagos / Preco da acao' },
+                        
+                        { category: 'RISCO (Risk)', name: null },
+                        { name: 'Beta', main: mainFund.beta, bench: bench.beta, format: 'number', higherIsBetter: false, tooltip: 'Volatilidade em relacao ao mercado (1 = mercado)' },
+                        { name: 'Volatilidade 20d', main: data.volatility, bench: bench.volatility, format: 'percent', higherIsBetter: false, tooltip: 'Volatilidade anualizada dos ultimos 20 dias' },
+                        { name: 'Max Drawdown', main: data.features?.drawdown, bench: bench.max_drawdown, format: 'percent', higherIsBetter: false, tooltip: 'Maior queda desde o pico' },
+                        { name: 'VaR (95%)', main: mainRisk.var_95, bench: bench.var_95, format: 'percent', higherIsBetter: false, tooltip: 'Perda maxima esperada em 95% dos dias' },
+                        
+                        { category: 'RETORNO (Returns)', name: null },
+                        { name: 'Retorno Total', main: data.comparison?.total_return_ticker, bench: bench.total_return, format: 'percent', higherIsBetter: true, tooltip: 'Retorno total no periodo analisado' },
+                        { name: 'Sharpe Ratio', main: mainRisk.sharpe_ratio, bench: bench.sharpe_ratio, format: 'number', higherIsBetter: true, tooltip: 'Retorno ajustado ao risco' },
+                        { name: 'Sortino Ratio', main: mainRisk.sortino_ratio, bench: bench.sortino_ratio, format: 'number', higherIsBetter: true, tooltip: 'Retorno ajustado ao risco de queda' },
+                        { name: 'Alpha', main: mainRisk.alpha, bench: null, format: 'percent', higherIsBetter: true, tooltip: 'Retorno acima do mercado' },
+                        
+                        { category: 'TECNICOS (Technical)', name: null },
+                        { name: 'RSI (14)', main: data.rsi, bench: bench.rsi, format: 'number', higherIsBetter: null, tooltip: 'Indice de Forca Relativa (30-70 = neutro)' },
                     ];
                     
                     function formatVal(val, format) {
@@ -1883,12 +1923,22 @@
                     `;
                     
                     metrics.forEach(m => {
+                        if (m.category) {
+                            metricsHTML += `
+                                <div class="comparison-category-row">
+                                    <div class="comparison-category-name">${m.category}</div>
+                                </div>
+                            `;
+                            return;
+                        }
                         const comp = compareMetric(m.main, m.bench, m.higherIsBetter);
+                        const rsiClass = m.name === 'RSI (14)' ? (m.main < 30 ? 'positive' : (m.main > 70 ? 'negative' : '')) : comp.mainClass;
+                        const rsiBenchClass = m.name === 'RSI (14)' ? (m.bench < 30 ? 'positive' : (m.bench > 70 ? 'negative' : '')) : comp.benchClass;
                         metricsHTML += `
-                            <div class="comparison-row">
+                            <div class="comparison-row" title="${m.tooltip || ''}">
                                 <div class="comparison-metric-name">${m.name}</div>
-                                <div class="comparison-metric-value ${comp.mainClass}">${formatVal(m.main, m.format)}</div>
-                                <div class="comparison-metric-value ${comp.benchClass}">${formatVal(m.bench, m.format)}</div>
+                                <div class="comparison-metric-value ${rsiClass}">${formatVal(m.main, m.format)}</div>
+                                <div class="comparison-metric-value ${rsiBenchClass}">${formatVal(m.bench, m.format)}</div>
                             </div>
                         `;
                     });
