@@ -163,8 +163,10 @@ class TestBacktestEngine:
     
     def test_compare_strategies(self, engine, sample_data_with_features):
         """Test comparing multiple strategies."""
+        from volatility_aware_investor.strategies.regime_ensemble import RegimeEnsembleStrategy
+        
         strategy1 = MomentumVolatilityStrategy(momentum_threshold=0.01)
-        strategy2 = MomentumVolatilityStrategy(momentum_threshold=0.03)
+        strategy2 = RegimeEnsembleStrategy()
         
         results = engine.compare_strategies(
             [strategy1, strategy2],

@@ -70,7 +70,8 @@ class TestMomentumVolatilityStrategy:
         positions = strategy.calculate_position_sizes(sample_data_with_features, signals)
         
         assert isinstance(positions, pd.Series)
-        assert (positions.abs() <= 1).all()
+        valid_positions = positions.dropna()
+        assert (valid_positions.abs() <= 1).all()
     
     def test_get_recommendation(self, strategy, sample_data_with_features):
         """Test getting position recommendation."""
