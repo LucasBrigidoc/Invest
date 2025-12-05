@@ -805,6 +805,135 @@
                 </div>
             </div>
 
+            <div class="card full-width" id="company-profile-card">
+                <div class="card-header">
+                    <span class="card-title">Perfil da Empresa</span>
+                    <a id="company-website" href="#" target="_blank" class="sector-badge" style="text-decoration: none;">Website</a>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <h3 id="company-name" style="color: #fff; margin-bottom: 5px;">-</h3>
+                    <p id="company-description" style="color: #888; font-size: 0.9rem; line-height: 1.5; max-height: 80px; overflow-y: auto;">-</p>
+                </div>
+                <div class="metric-grid metric-grid-3">
+                    <div class="metric">
+                        <div class="metric-label">Setor</div>
+                        <div class="metric-value" id="profile-sector">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Industria</div>
+                        <div class="metric-value" id="profile-industry">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Pais</div>
+                        <div class="metric-value" id="profile-country">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Cidade</div>
+                        <div class="metric-value" id="profile-city">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Funcionarios</div>
+                        <div class="metric-value" id="profile-employees">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Telefone</div>
+                        <div class="metric-value" id="profile-phone">-</div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <div class="metric-label" style="margin-bottom: 10px;">Principais Executivos</div>
+                    <div id="executives-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="recommendations-card">
+                <div class="card-header">
+                    <span class="card-title">Recomendacoes de Analistas</span>
+                </div>
+                <div id="recommendations-summary" style="display: flex; justify-content: space-around; margin-bottom: 15px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;" id="rec-strong-buy">0</div>
+                        <div style="font-size: 0.75rem; color: #888;">Strong Buy</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #6ee7b7;" id="rec-buy">0</div>
+                        <div style="font-size: 0.75rem; color: #888;">Buy</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #fcd34d;" id="rec-hold">0</div>
+                        <div style="font-size: 0.75rem; color: #888;">Hold</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #fca5a5;" id="rec-sell">0</div>
+                        <div style="font-size: 0.75rem; color: #888;">Sell</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #ef4444;" id="rec-strong-sell">0</div>
+                        <div style="font-size: 0.75rem; color: #888;">Strong Sell</div>
+                    </div>
+                </div>
+                <div id="recent-actions" style="max-height: 150px; overflow-y: auto;">
+                </div>
+            </div>
+
+            <div class="card" id="price-targets-card">
+                <div class="card-header">
+                    <span class="card-title">Metas de Preco (Analistas)</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">Preco Atual</div>
+                        <div class="metric-value" id="target-current">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Meta Media</div>
+                        <div class="metric-value positive" id="target-mean">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Meta Minima</div>
+                        <div class="metric-value negative" id="target-low">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Meta Maxima</div>
+                        <div class="metric-value positive" id="target-high">-</div>
+                    </div>
+                </div>
+                <div style="margin-top: 10px; text-align: center;">
+                    <span style="color: #888; font-size: 0.85rem;">Upside/Downside: </span>
+                    <span id="target-upside" style="font-weight: 600;">-</span>
+                </div>
+            </div>
+
+            <div class="card" id="earnings-card">
+                <div class="card-header">
+                    <span class="card-title">Calendario de Resultados</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">Proximo Earnings</div>
+                        <div class="metric-value" id="next-earnings">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Data Dividendo</div>
+                        <div class="metric-value" id="dividend-date">-</div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <div class="metric-label" style="margin-bottom: 10px;">Historico de Earnings</div>
+                    <div id="earnings-history" style="max-height: 120px; overflow-y: auto;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width" id="news-card">
+                <div class="card-header">
+                    <span class="card-title">Noticias Recentes</span>
+                </div>
+                <div id="news-list" style="display: grid; gap: 10px; max-height: 200px; overflow-y: auto;">
+                </div>
+            </div>
+
             <div class="card backtest-card" id="backtest-card">
                 <div class="card-header">
                     <span class="card-title">Resultados do Backtest</span>
@@ -1073,6 +1202,127 @@
             document.getElementById('bb-lower').textContent = formatCurrency(data.features.bb_lower);
             document.getElementById('drawdown').textContent = formatPercent(data.features.drawdown);
             document.getElementById('volume-ratio').textContent = formatNumber(data.features.volume_ratio, 2) + 'x';
+
+            if (data.company_profile) {
+                const profile = data.company_profile;
+                document.getElementById('company-name').textContent = profile.name || data.ticker;
+                document.getElementById('company-description').textContent = profile.description || 'Descricao nao disponivel';
+                document.getElementById('profile-sector').textContent = profile.sector || '-';
+                document.getElementById('profile-industry').textContent = profile.industry || '-';
+                document.getElementById('profile-country').textContent = profile.country || '-';
+                document.getElementById('profile-city').textContent = profile.city || '-';
+                document.getElementById('profile-employees').textContent = profile.employees ? profile.employees.toLocaleString() : '-';
+                document.getElementById('profile-phone').textContent = profile.phone || '-';
+                
+                const websiteLink = document.getElementById('company-website');
+                if (profile.website) {
+                    websiteLink.href = profile.website;
+                    websiteLink.style.display = 'inline-block';
+                } else {
+                    websiteLink.style.display = 'none';
+                }
+
+                const executivesList = document.getElementById('executives-list');
+                executivesList.innerHTML = '';
+                if (profile.officers && profile.officers.length > 0) {
+                    profile.officers.forEach(officer => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;';
+                        div.innerHTML = `
+                            <div style="font-weight: 600; color: #fff;">${officer.name}</div>
+                            <div style="font-size: 0.8rem; color: #888;">${officer.title}</div>
+                        `;
+                        executivesList.appendChild(div);
+                    });
+                } else {
+                    executivesList.innerHTML = '<div style="color: #888;">Dados nao disponiveis</div>';
+                }
+            }
+
+            if (data.analyst_recommendations) {
+                const rec = data.analyst_recommendations;
+                if (rec.summary) {
+                    document.getElementById('rec-strong-buy').textContent = rec.summary.strongBuy || 0;
+                    document.getElementById('rec-buy').textContent = rec.summary.buy || 0;
+                    document.getElementById('rec-hold').textContent = rec.summary.hold || 0;
+                    document.getElementById('rec-sell').textContent = rec.summary.sell || 0;
+                    document.getElementById('rec-strong-sell').textContent = rec.summary.strongSell || 0;
+                }
+
+                const actionsEl = document.getElementById('recent-actions');
+                actionsEl.innerHTML = '';
+                if (rec.recentActions && rec.recentActions.length > 0) {
+                    rec.recentActions.forEach(action => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'display: flex; justify-content: space-between; padding: 8px; background: rgba(0,0,0,0.2); border-radius: 6px; margin-bottom: 6px;';
+                        const gradeClass = action.action === 'upgrade' ? 'positive' : (action.action === 'downgrade' ? 'negative' : '');
+                        div.innerHTML = `
+                            <span style="color: #888; font-size: 0.8rem;">${action.date} - ${action.firm}</span>
+                            <span class="${gradeClass}" style="font-weight: 600;">${action.toGrade}</span>
+                        `;
+                        actionsEl.appendChild(div);
+                    });
+                } else {
+                    actionsEl.innerHTML = '<div style="color: #888; text-align: center;">Sem acoes recentes</div>';
+                }
+            }
+
+            if (data.price_targets) {
+                const pt = data.price_targets;
+                document.getElementById('target-current').textContent = formatCurrency(data.current_price);
+                document.getElementById('target-mean').textContent = pt.mean ? formatCurrency(pt.mean) : '-';
+                document.getElementById('target-low').textContent = pt.low ? formatCurrency(pt.low) : '-';
+                document.getElementById('target-high').textContent = pt.high ? formatCurrency(pt.high) : '-';
+                
+                if (pt.mean && data.current_price) {
+                    const upside = ((pt.mean - data.current_price) / data.current_price) * 100;
+                    const upsideEl = document.getElementById('target-upside');
+                    upsideEl.textContent = (upside >= 0 ? '+' : '') + upside.toFixed(1) + '%';
+                    upsideEl.className = upside >= 0 ? 'positive' : 'negative';
+                }
+            }
+
+            if (data.earnings_data) {
+                const ed = data.earnings_data;
+                if (ed.calendar) {
+                    document.getElementById('next-earnings').textContent = ed.calendar.earningsDate || '-';
+                    document.getElementById('dividend-date').textContent = ed.calendar.dividendDate || '-';
+                }
+
+                const historyEl = document.getElementById('earnings-history');
+                historyEl.innerHTML = '';
+                if (ed.upcomingDates && ed.upcomingDates.length > 0) {
+                    ed.upcomingDates.forEach(e => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'display: flex; justify-content: space-between; padding: 6px; background: rgba(0,0,0,0.2); border-radius: 6px; margin-bottom: 4px;';
+                        const surprise = e.surprise != null ? `<span class="${e.surprise >= 0 ? 'positive' : 'negative'}">${e.surprise.toFixed(1)}%</span>` : '-';
+                        div.innerHTML = `
+                            <span style="color: #888;">${e.date}</span>
+                            <span>Est: ${e.epsEstimate ? e.epsEstimate.toFixed(2) : '-'} | Real: ${e.epsActual ? e.epsActual.toFixed(2) : '-'} | Surprise: ${surprise}</span>
+                        `;
+                        historyEl.appendChild(div);
+                    });
+                } else {
+                    historyEl.innerHTML = '<div style="color: #888; text-align: center;">Historico nao disponivel</div>';
+                }
+            }
+
+            if (data.news && data.news.length > 0) {
+                const newsEl = document.getElementById('news-list');
+                newsEl.innerHTML = '';
+                data.news.forEach(article => {
+                    const div = document.createElement('div');
+                    div.style.cssText = 'background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border-left: 3px solid #00d4ff;';
+                    const date = article.publishedAt ? new Date(article.publishedAt * 1000).toLocaleDateString('pt-BR') : '';
+                    div.innerHTML = `
+                        <a href="${article.link}" target="_blank" style="color: #fff; text-decoration: none; font-weight: 500;">${article.title}</a>
+                        <div style="font-size: 0.8rem; color: #888; margin-top: 4px;">${article.publisher || ''} ${date ? '- ' + date : ''}</div>
+                    `;
+                    newsEl.appendChild(div);
+                });
+            } else {
+                document.getElementById('news-list').innerHTML = '<div style="color: #888; text-align: center;">Nenhuma noticia recente</div>';
+            }
         }
 
         async function runBacktest() {

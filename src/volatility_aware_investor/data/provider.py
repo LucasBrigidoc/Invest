@@ -9,7 +9,7 @@ import os
 from abc import ABC, abstractmethod
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 
 import pandas as pd
 import yfinance as yf
@@ -342,3 +342,191 @@ class YFinanceProvider(DataProvider):
         except Exception as e:
             logger.error(f"Comparison error: {e}")
             return {"error": str(e)}
+    
+    def get_company_profile(self, ticker: str) -> Dict[str, Any]:
+        """
+        Get detailed company profile information.
+        
+        Returns:
+            Dictionary with company details including name, description,
+            sector, industry, address, website, employees, and executives.
+        """
+        try:
+            stock = yf.Ticker(ticker)
+            info = stock.info
+            
+            officers = []
+            if "companyOfficers" in info:
+                for officer in info.get("companyOfficers", [])[:5]:
+                    officers.append({
+                        "name": officer.get("name", ""),
+                        "title": officer.get("title", ""),
+                        "age": officer.get("age"),
+                        "totalPay": officer.get("totalPay")
+                    })
+            
+            return {
+                "name": info.get("longName") or info.get("shortName", ticker),
+                "description": info.get("longBusinessSummary", ""),
+                "sector": info.get("sector", ""),
+                "industry": info.get("industry", ""),
+                "country": info.get("country", ""),
+                "city": info.get("city", ""),
+                "state": info.get("state", ""),
+                "address": info.get("address1", ""),
+                "website": info.get("website", ""),
+                "phone": info.get("phone", ""),
+                "employees": info.get("fullTimeEmployees"),
+                "officers": officers
+            }
+        except Exception as e:
+            logger.warning(f"Could not fetch company profile for {ticker}: {e}")
+            return {"name": ticker, "error": str(e)}
+    
+    def get_analyst_recommendations(self, ticker: str) -> Dict[str, Any]:
+        """
+        Get analyst recommendations and summary.
+        
+        Returns:
+            Dictionary with recommendation summary and recent upgrades/downgrades.
+        """
+        try:
+            stock = yf.Ticker(ticker)
+            
+            summary = {}
+            try:
+                rec_summary = stock.recommendations_summary
+                if rec_summary is not None and not rec_summary.empty:
+                    latest = rec_summary.iloc[0]
+                    summary = {
+                        "strongBuy": int(latest.get("strongBuy", 0)),
+                        "buy": int(latest.get("buy", 0)),
+                        "hold": int(latest.get("hold", 0)),
+                        "sell": int(latest.get("sell", 0)),
+                        "strongSell": int(latest.get("strongSell", 0))
+                    }
+            except:
+                pass
+            
+            upgrades_downgrades = []
+            try:
+                ud = stock.upgrades_downgrades
+                if ud is not None and not ud.empty:
+                    recent = ud.head(10)
+                    for idx, row in recent.iterrows():
+                        upgrades_downgrades.append({
+                            "date": str(idx.date()) if hasattr(idx, 'date') else str(idx),
+                            "firm": row.get("Firm", ""),
+                            "toGrade": row.get("ToGrade", ""),
+                            "fromGrade": row.get("FromGrade", ""),
+                            "action": row.get("Action", "")
+                        })
+            except:
+                pass
+            
+            return {
+                "summary": summary,
+                "recentActions": upgrades_downgrades
+            }
+        except Exception as e:
+            logger.warning(f"Could not fetch recommendations for {ticker}: {e}")
+            return {"summary": {}, "recentActions": [], "error": str(e)}
+    
+    def get_price_targets(self, ticker: str) -> Dict[str, Any]:
+        """
+        Get analyst price targets.
+        
+        Returns:
+            Dictionary with current, low, high, mean, and median price targets.
+        """
+        try:
+            stock = yf.Ticker(ticker)
+            targets = stock.analyst_price_targets
+            
+            if targets is None:
+                return {}
+            
+            return {
+                "current": targets.get("current"),
+                "low": targets.get("low"),
+                "high": targets.get("high"),
+                "mean": targets.get("mean"),
+                "median": targets.get("median")
+            }
+        except Exception as e:
+            logger.warning(f"Could not fetch price targets for {ticker}: {e}")
+            return {"error": str(e)}
+    
+    def get_earnings_data(self, ticker: str) -> Dict[str, Any]:
+        """
+        Get earnings dates and calendar.
+        
+        Returns:
+            Dictionary with upcoming earnings dates and recent earnings history.
+        """
+        try:
+            stock = yf.Ticker(ticker)
+            
+            earnings_dates = []
+            try:
+                ed = stock.earnings_dates
+                if ed is not None and not ed.empty:
+                    for idx, row in ed.head(4).iterrows():
+                        earnings_dates.append({
+                            "date": str(idx.date()) if hasattr(idx, 'date') else str(idx),
+                            "epsEstimate": row.get("EPS Estimate"),
+                            "epsActual": row.get("Reported EPS"),
+                            "surprise": row.get("Surprise(%)")
+                        })
+            except:
+                pass
+            
+            calendar = {}
+            try:
+                cal = stock.calendar
+                if cal is not None:
+                    if isinstance(cal, dict):
+                        calendar = {
+                            "earningsDate": str(cal.get("Earnings Date", [""])[0]) if cal.get("Earnings Date") else None,
+                            "dividendDate": str(cal.get("Dividend Date", "")) if cal.get("Dividend Date") else None,
+                            "exDividendDate": str(cal.get("Ex-Dividend Date", "")) if cal.get("Ex-Dividend Date") else None
+                        }
+            except:
+                pass
+            
+            return {
+                "upcomingDates": earnings_dates,
+                "calendar": calendar
+            }
+        except Exception as e:
+            logger.warning(f"Could not fetch earnings data for {ticker}: {e}")
+            return {"upcomingDates": [], "calendar": {}, "error": str(e)}
+    
+    def get_news(self, ticker: str, limit: int = 5) -> List[Dict[str, Any]]:
+        """
+        Get recent financial news for the ticker.
+        
+        Returns:
+            List of news articles with title, publisher, link, and timestamp.
+        """
+        try:
+            stock = yf.Ticker(ticker)
+            news = stock.news
+            
+            if not news:
+                return []
+            
+            articles = []
+            for item in news[:limit]:
+                articles.append({
+                    "title": item.get("title", ""),
+                    "publisher": item.get("publisher", ""),
+                    "link": item.get("link", ""),
+                    "publishedAt": item.get("providerPublishTime"),
+                    "type": item.get("type", "")
+                })
+            
+            return articles
+        except Exception as e:
+            logger.warning(f"Could not fetch news for {ticker}: {e}")
+            return []

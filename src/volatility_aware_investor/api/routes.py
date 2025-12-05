@@ -107,6 +107,93 @@ class SignalRationale(BaseModel):
     distance_to_52w_low: float
 
 
+class Officer(BaseModel):
+    """Company executive."""
+    name: str
+    title: str
+    age: Optional[int] = None
+    totalPay: Optional[float] = None
+
+
+class CompanyProfile(BaseModel):
+    """Company profile information."""
+    name: str
+    description: Optional[str] = None
+    sector: Optional[str] = None
+    industry: Optional[str] = None
+    country: Optional[str] = None
+    city: Optional[str] = None
+    state: Optional[str] = None
+    address: Optional[str] = None
+    website: Optional[str] = None
+    phone: Optional[str] = None
+    employees: Optional[int] = None
+    officers: List[Officer] = []
+
+
+class RecommendationSummary(BaseModel):
+    """Analyst recommendation summary."""
+    strongBuy: int = 0
+    buy: int = 0
+    hold: int = 0
+    sell: int = 0
+    strongSell: int = 0
+
+
+class RecentAction(BaseModel):
+    """Recent upgrade/downgrade action."""
+    date: str
+    firm: str
+    toGrade: str
+    fromGrade: Optional[str] = None
+    action: Optional[str] = None
+
+
+class AnalystRecommendations(BaseModel):
+    """Analyst recommendations data."""
+    summary: Optional[RecommendationSummary] = None
+    recentActions: List[RecentAction] = []
+
+
+class PriceTargets(BaseModel):
+    """Analyst price targets."""
+    current: Optional[float] = None
+    low: Optional[float] = None
+    high: Optional[float] = None
+    mean: Optional[float] = None
+    median: Optional[float] = None
+
+
+class EarningsDate(BaseModel):
+    """Individual earnings date entry."""
+    date: str
+    epsEstimate: Optional[float] = None
+    epsActual: Optional[float] = None
+    surprise: Optional[float] = None
+
+
+class EarningsCalendar(BaseModel):
+    """Earnings calendar data."""
+    earningsDate: Optional[str] = None
+    dividendDate: Optional[str] = None
+    exDividendDate: Optional[str] = None
+
+
+class EarningsData(BaseModel):
+    """Earnings information."""
+    upcomingDates: List[EarningsDate] = []
+    calendar: Optional[EarningsCalendar] = None
+
+
+class NewsArticle(BaseModel):
+    """Financial news article."""
+    title: str
+    publisher: Optional[str] = None
+    link: Optional[str] = None
+    publishedAt: Optional[int] = None
+    type: Optional[str] = None
+
+
 class AnalysisResponse(BaseModel):
     """Enhanced response model for analysis endpoint."""
     ticker: str
@@ -125,6 +212,11 @@ class AnalysisResponse(BaseModel):
     fundamentals: Fundamentals
     comparison: Optional[ComparisonData] = None
     signal_rationale: SignalRationale
+    company_profile: Optional[CompanyProfile] = None
+    analyst_recommendations: Optional[AnalystRecommendations] = None
+    price_targets: Optional[PriceTargets] = None
+    earnings_data: Optional[EarningsData] = None
+    news: List[NewsArticle] = []
 
 
 class BacktestResponse(BaseModel):
@@ -253,6 +345,12 @@ async def analyze_ticker(
         
         stock_info = data_provider.get_info(ticker)
         
+        company_profile_data = data_provider.get_company_profile(ticker)
+        recommendations_data = data_provider.get_analyst_recommendations(ticker)
+        price_targets_data = data_provider.get_price_targets(ticker)
+        earnings_data_raw = data_provider.get_earnings_data(ticker)
+        news_data = data_provider.get_news(ticker)
+        
         comparison_data = None
         if benchmark_data is not None:
             comparison_result = data_provider.compare_with_benchmark(df, benchmark_data)
@@ -336,7 +434,37 @@ async def analyze_ticker(
                 resistance_2=safe_float(rationale["resistance_2"], 0),
                 distance_to_52w_high=safe_float(rationale["distance_to_52w_high"], 0),
                 distance_to_52w_low=safe_float(rationale["distance_to_52w_low"], 0)
-            )
+            ),
+            company_profile=CompanyProfile(
+                name=company_profile_data.get("name", ticker),
+                description=company_profile_data.get("description"),
+                sector=company_profile_data.get("sector"),
+                industry=company_profile_data.get("industry"),
+                country=company_profile_data.get("country"),
+                city=company_profile_data.get("city"),
+                state=company_profile_data.get("state"),
+                address=company_profile_data.get("address"),
+                website=company_profile_data.get("website"),
+                phone=company_profile_data.get("phone"),
+                employees=company_profile_data.get("employees"),
+                officers=[Officer(**o) for o in company_profile_data.get("officers", [])]
+            ),
+            analyst_recommendations=AnalystRecommendations(
+                summary=RecommendationSummary(**recommendations_data.get("summary", {})) if recommendations_data.get("summary") else None,
+                recentActions=[RecentAction(**a) for a in recommendations_data.get("recentActions", [])]
+            ),
+            price_targets=PriceTargets(
+                current=safe_float(price_targets_data.get("current"), None),
+                low=safe_float(price_targets_data.get("low"), None),
+                high=safe_float(price_targets_data.get("high"), None),
+                mean=safe_float(price_targets_data.get("mean"), None),
+                median=safe_float(price_targets_data.get("median"), None)
+            ),
+            earnings_data=EarningsData(
+                upcomingDates=[EarningsDate(**e) for e in earnings_data_raw.get("upcomingDates", [])],
+                calendar=EarningsCalendar(**earnings_data_raw.get("calendar", {})) if earnings_data_raw.get("calendar") else None
+            ),
+            news=[NewsArticle(**n) for n in news_data]
         )
         
     except ValueError as e:
