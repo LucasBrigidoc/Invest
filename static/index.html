@@ -145,10 +145,90 @@
             transform: none;
         }
 
-        .results-section {
+        .quick-tickers {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .quick-ticker {
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .quick-ticker:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title svg {
+            width: 24px;
+            height: 24px;
+            color: #00d4ff;
+        }
+
+        .section-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
+            margin-bottom: 10px;
+        }
+
+        .section-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .section-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @media (max-width: 1200px) {
+            .section-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .section-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-grid, .section-grid-2, .section-grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .search-box {
+                flex-direction: column;
+            }
+            .input-group input, .input-group select {
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
         }
 
         .card {
@@ -164,6 +244,20 @@
             transform: translateY(-3px);
         }
 
+        .card-full {
+            grid-column: 1 / -1;
+        }
+
+        .card-span-2 {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .card-span-2, .card-full {
+                grid-column: span 1;
+            }
+        }
+
         .card-header {
             display: flex;
             justify-content: space-between;
@@ -174,7 +268,7 @@
         }
 
         .card-title {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             color: #fff;
         }
@@ -207,11 +301,21 @@
         .metric-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 10px;
         }
 
         .metric-grid-3 {
             grid-template-columns: repeat(3, 1fr);
+        }
+
+        .metric-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @media (max-width: 768px) {
+            .metric-grid-3, .metric-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .metric {
@@ -221,7 +325,7 @@
         }
 
         .metric-label {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: #888;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -229,7 +333,7 @@
         }
 
         .metric-value {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: #fff;
         }
@@ -295,59 +399,21 @@
             display: none;
         }
 
-        .full-width {
-            grid-column: span 2;
+        .hero-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
         }
 
-        @media (max-width: 768px) {
-            .full-width {
-                grid-column: span 1;
-            }
-            
-            .search-box {
-                flex-direction: column;
-            }
-            
-            .input-group input, .input-group select {
-                width: 100%;
-            }
-            
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            header h1 {
-                font-size: 1.8rem;
-            }
-
-            .metric-grid-3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .hero-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 10px 0;
         }
 
-        .quick-tickers {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .quick-ticker {
-            padding: 6px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 6px;
-            color: #888;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.85rem;
-        }
-
-        .quick-ticker:hover {
-            background: rgba(0, 212, 255, 0.1);
-            border-color: #00d4ff;
+        .hero-ticker {
+            font-size: 1.5rem;
+            font-weight: 600;
             color: #00d4ff;
         }
 
@@ -363,38 +429,43 @@
         }
 
         .position-bar-track {
-            height: 6px;
+            height: 8px;
             background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
+            border-radius: 4px;
             overflow: hidden;
         }
 
         .position-bar-fill {
             height: 100%;
             background: linear-gradient(90deg, #00d4ff, #7c3aed);
-            border-radius: 3px;
+            border-radius: 4px;
             transition: width 0.5s ease;
         }
 
         .risk-levels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
             margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .risk-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 6px 0;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
         }
 
         .risk-label {
             color: #888;
-            font-size: 0.9rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
         }
 
         .risk-value {
             font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 4px;
         }
 
         .stop-loss {
@@ -408,11 +479,11 @@
         .reasons-list {
             list-style: none;
             padding: 0;
-            margin: 10px 0;
+            margin: 0;
         }
 
         .reasons-list li {
-            padding: 8px 12px;
+            padding: 10px 12px;
             margin: 6px 0;
             background: rgba(0, 0, 0, 0.2);
             border-radius: 6px;
@@ -435,7 +506,7 @@
 
         .comparison-bar .bar-track {
             flex: 1;
-            height: 20px;
+            height: 24px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 4px;
             overflow: hidden;
@@ -449,24 +520,28 @@
         }
 
         .comparison-bar .bar-value {
-            width: 60px;
+            width: 70px;
             text-align: right;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
 
-        .vix-indicator {
+        .vix-display {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px;
+            justify-content: space-between;
+            padding: 15px;
             background: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-            margin-bottom: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .vix-main {
+            text-align: center;
         }
 
         .vix-value {
-            font-size: 1.5rem;
+            font-size: 2rem;
             font-weight: 700;
         }
 
@@ -485,6 +560,139 @@
             color: #a78bfa;
         }
 
+        .company-description {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-height: 100px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .executive-card {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .executive-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .executive-title {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .recommendation-summary {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rec-item {
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .rec-count {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .rec-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .action-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .action-info {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .action-grade {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .earnings-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+
+        .earnings-item span:first-child {
+            color: #888;
+        }
+
+        .news-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .news-title:hover {
+            color: #00d4ff;
+        }
+
+        .news-meta {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .upside-indicator {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .upside-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .upside-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
         footer {
             text-align: center;
             padding: 30px 0;
@@ -494,6 +702,10 @@
 
         .backtest-card {
             display: none;
+        }
+
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
@@ -538,6 +750,7 @@
                 <span class="quick-ticker" onclick="setTicker('GOOGL')">GOOGL</span>
                 <span class="quick-ticker" onclick="setTicker('MSFT')">MSFT</span>
                 <span class="quick-ticker" onclick="setTicker('TSLA')">TSLA</span>
+                <span class="quick-ticker" onclick="setTicker('AMZN')">AMZN</span>
                 <span class="quick-ticker" onclick="setTicker('PETR4.SA')">PETR4.SA</span>
                 <span class="quick-ticker" onclick="setTicker('VALE3.SA')">VALE3.SA</span>
                 <span class="quick-ticker" onclick="setBenchmark('^GSPC')">S&P 500</span>
@@ -552,429 +765,458 @@
 
         <div class="error-message" id="error"></div>
 
-        <section class="results-section" id="results" style="display: none;">
-            <div class="card" id="analysis-card">
-                <div class="card-header">
-                    <span class="card-title" id="ticker-name">AAPL</span>
-                    <span class="signal-badge signal-long" id="signal-badge">LONG</span>
-                </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">Preco Atual</div>
-                        <div class="metric-value" id="current-price">$0.00</div>
+        <div id="results" style="display: none;">
+
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                Analise Principal
+            </div>
+            <div class="section-grid">
+                <div class="card hero-card">
+                    <div class="card-header">
+                        <span class="hero-ticker" id="ticker-name">AAPL</span>
+                        <span class="signal-badge signal-long" id="signal-badge">LONG</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Regime de Mercado</div>
-                        <div class="metric-value">
-                            <span class="regime-badge regime-low" id="regime">Baixa Vol</span>
+                    <div class="hero-price" id="current-price">$0.00</div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <span class="regime-badge regime-low" id="regime">Baixa Vol</span>
+                        <span class="sector-badge" id="sector">-</span>
+                    </div>
+                    <div class="position-bar">
+                        <div class="position-bar-label">
+                            <span>Tamanho da Posicao</span>
+                            <span id="position-size-text">0%</span>
+                        </div>
+                        <div class="position-bar-track">
+                            <div class="position-bar-fill" id="position-bar" style="width: 0%"></div>
                         </div>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Volatilidade (20d)</div>
-                        <div class="metric-value" id="volatility">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Momentum (21d)</div>
-                        <div class="metric-value" id="momentum">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">RSI (14)</div>
-                        <div class="metric-value" id="rsi">50</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">ATR (14)</div>
-                        <div class="metric-value" id="atr">$0.00</div>
-                    </div>
-                </div>
-                <div class="position-bar">
-                    <div class="position-bar-label">
-                        <span>Tamanho da Posicao</span>
-                        <span id="position-size-text">0%</span>
-                    </div>
-                    <div class="position-bar-track">
-                        <div class="position-bar-fill" id="position-bar" style="width: 0%"></div>
-                    </div>
-                </div>
-                <div class="risk-levels">
-                    <div class="risk-item">
-                        <span class="risk-label">Stop Loss</span>
-                        <span class="risk-value stop-loss" id="stop-loss">$0.00</span>
-                    </div>
-                    <div class="risk-item">
-                        <span class="risk-label">Take Profit</span>
-                        <span class="risk-value take-profit" id="take-profit">$0.00</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" id="risk-card">
-                <div class="card-header">
-                    <span class="card-title">Metricas de Risco</span>
-                </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">VaR (95%)</div>
-                        <div class="metric-value negative" id="var95">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">CVaR (95%)</div>
-                        <div class="metric-value negative" id="cvar95">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Sharpe Ratio</div>
-                        <div class="metric-value" id="sharpe-analysis">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Sortino Ratio</div>
-                        <div class="metric-value" id="sortino-analysis">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Alpha</div>
-                        <div class="metric-value" id="alpha">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Beta</div>
-                        <div class="metric-value" id="beta">-</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" id="macro-card">
-                <div class="card-header">
-                    <span class="card-title">Contexto Macro</span>
-                    <span class="regime-badge" id="vix-regime">Normal</span>
-                </div>
-                <div class="vix-indicator">
-                    <div>
-                        <div class="vix-value" id="vix-current">-</div>
-                        <div class="vix-label">VIX Atual</div>
-                    </div>
-                    <div style="flex: 1; text-align: right;">
-                        <div style="font-size: 0.9rem; color: #888;">Media 20d</div>
-                        <div style="font-weight: 600;" id="vix-avg">-</div>
-                    </div>
-                </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">Regime do Ticker</div>
-                        <div class="metric-value">
-                            <span class="regime-badge" id="market-regime">-</span>
+                    <div class="risk-levels">
+                        <div class="risk-item">
+                            <div class="risk-label">Stop Loss</div>
+                            <div class="risk-value stop-loss" id="stop-loss">$0.00</div>
+                        </div>
+                        <div class="risk-item">
+                            <div class="risk-label">Take Profit</div>
+                            <div class="risk-value take-profit" id="take-profit">$0.00</div>
                         </div>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Volatilidade 60d</div>
-                        <div class="metric-value" id="vol60">-</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Indicadores Tecnicos</span>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">RSI (14)</div>
+                            <div class="metric-value" id="rsi">50</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Momentum</div>
+                            <div class="metric-value" id="momentum">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Volatilidade 20d</div>
+                            <div class="metric-value" id="volatility">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">ATR (14)</div>
+                            <div class="metric-value" id="atr">$0.00</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">SMA 50</div>
+                            <div class="metric-value" id="sma50">$0.00</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">SMA 200</div>
+                            <div class="metric-value" id="sma200">$0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Metricas de Risco</span>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">VaR (95%)</div>
+                            <div class="metric-value negative" id="var95">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">CVaR (95%)</div>
+                            <div class="metric-value negative" id="cvar95">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Sharpe</div>
+                            <div class="metric-value" id="sharpe-analysis">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Sortino</div>
+                            <div class="metric-value" id="sortino-analysis">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Alpha</div>
+                            <div class="metric-value" id="alpha">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Beta</div>
+                            <div class="metric-value" id="beta">-</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card full-width" id="fundamentals-card">
-                <div class="card-header">
-                    <span class="card-title">Indicadores Fundamentalistas</span>
-                    <span class="sector-badge" id="sector">-</span>
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Justificativa do Sinal
+            </div>
+            <div class="section-grid section-grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Razoes do Sinal</span>
+                        <span class="signal-badge" id="signal-score">Score: 0</span>
+                    </div>
+                    <ul class="reasons-list" id="reasons-list"></ul>
                 </div>
-                <div class="metric-grid metric-grid-3">
-                    <div class="metric">
-                        <div class="metric-label">Market Cap</div>
-                        <div class="metric-value" id="market-cap">-</div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Niveis de Suporte e Resistencia</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">P/L (P/E)</div>
-                        <div class="metric-value" id="pe-ratio">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">P/VP (P/B)</div>
-                        <div class="metric-value" id="pb-ratio">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">ROE</div>
-                        <div class="metric-value" id="roe">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Margem Liquida</div>
-                        <div class="metric-value" id="profit-margin">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">EBITDA</div>
-                        <div class="metric-value" id="ebitda">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Dividend Yield</div>
-                        <div class="metric-value" id="dividend-yield">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Beta</div>
-                        <div class="metric-value" id="fund-beta">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">P/E Forward</div>
-                        <div class="metric-value" id="forward-pe">-</div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Suporte 1</div>
+                            <div class="metric-value positive" id="support1">$0.00</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Resistencia 1</div>
+                            <div class="metric-value negative" id="resistance1">$0.00</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Dist. Maxima 52s</div>
+                            <div class="metric-value" id="dist-high">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Dist. Minima 52s</div>
+                            <div class="metric-value" id="dist-low">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Bollinger Sup</div>
+                            <div class="metric-value" id="bb-upper">$0.00</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Bollinger Inf</div>
+                            <div class="metric-value" id="bb-lower">$0.00</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card full-width" id="comparison-card">
-                <div class="card-header">
-                    <span class="card-title">Comparacao com <span id="benchmark-name">S&P 500</span></span>
-                    <span class="regime-badge" id="outperformance-badge">-</span>
-                </div>
-                <div class="comparison-bar">
-                    <span class="bar-label">Ticker</span>
-                    <div class="bar-track">
-                        <div class="bar-fill" id="ticker-return-bar" style="width: 50%; background: #00d4ff;"></div>
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                Perfil da Empresa
+            </div>
+            <div class="section-grid">
+                <div class="card card-span-2">
+                    <div class="card-header">
+                        <span class="card-title" id="company-name">-</span>
+                        <a id="company-website" href="#" target="_blank" class="sector-badge" style="text-decoration: none;">Website</a>
                     </div>
-                    <span class="bar-value" id="ticker-return-val">0%</span>
-                </div>
-                <div class="comparison-bar">
-                    <span class="bar-label">Benchmark</span>
-                    <div class="bar-track">
-                        <div class="bar-fill" id="bench-return-bar" style="width: 50%; background: #7c3aed;"></div>
+                    <div class="company-description" id="company-description">-</div>
+                    <div class="metric-grid metric-grid-4">
+                        <div class="metric">
+                            <div class="metric-label">Setor</div>
+                            <div class="metric-value" id="profile-sector">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Industria</div>
+                            <div class="metric-value" id="profile-industry">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Pais</div>
+                            <div class="metric-value" id="profile-country">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Funcionarios</div>
+                            <div class="metric-value" id="profile-employees">-</div>
+                        </div>
                     </div>
-                    <span class="bar-value" id="bench-return-val">0%</span>
                 </div>
-                <div class="metric-grid" style="margin-top: 15px;">
-                    <div class="metric">
-                        <div class="metric-label">Correlacao</div>
-                        <div class="metric-value" id="correlation">-</div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Principais Executivos</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Outperformance</div>
-                        <div class="metric-value" id="outperformance">-</div>
-                    </div>
-                </div>
-                <div class="metric-grid" style="margin-top: 10px;" id="period-returns">
+                    <div id="executives-list" style="display: grid; gap: 8px;"></div>
                 </div>
             </div>
 
-            <div class="card full-width" id="rationale-card">
-                <div class="card-header">
-                    <span class="card-title">Justificativa do Sinal</span>
-                    <span class="signal-badge" id="signal-score">Score: 0</span>
-                </div>
-                <ul class="reasons-list" id="reasons-list">
-                </ul>
-                <div class="metric-grid" style="margin-top: 15px;">
-                    <div class="metric">
-                        <div class="metric-label">Suporte 1</div>
-                        <div class="metric-value positive" id="support1">$0.00</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Resistencia 1</div>
-                        <div class="metric-value negative" id="resistance1">$0.00</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Dist. Maxima 52s</div>
-                        <div class="metric-value" id="dist-high">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Dist. Minima 52s</div>
-                        <div class="metric-value" id="dist-low">0%</div>
-                    </div>
-                </div>
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Indicadores Fundamentalistas
             </div>
-
-            <div class="card" id="indicators-card">
-                <div class="card-header">
-                    <span class="card-title">Indicadores Tecnicos</span>
-                </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">SMA 50</div>
-                        <div class="metric-value" id="sma50">$0.00</div>
+            <div class="section-grid section-grid-4">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Valuation</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">SMA 200</div>
-                        <div class="metric-value" id="sma200">$0.00</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Bollinger Sup</div>
-                        <div class="metric-value" id="bb-upper">$0.00</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Bollinger Inf</div>
-                        <div class="metric-value" id="bb-lower">$0.00</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Drawdown Atual</div>
-                        <div class="metric-value" id="drawdown">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Volume Ratio</div>
-                        <div class="metric-value" id="volume-ratio">1.0x</div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Market Cap</div>
+                            <div class="metric-value" id="market-cap">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">P/L (P/E)</div>
+                            <div class="metric-value" id="pe-ratio">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">P/E Forward</div>
+                            <div class="metric-value" id="forward-pe">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">P/VP (P/B)</div>
+                            <div class="metric-value" id="pb-ratio">-</div>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="card full-width" id="company-profile-card">
-                <div class="card-header">
-                    <span class="card-title">Perfil da Empresa</span>
-                    <a id="company-website" href="#" target="_blank" class="sector-badge" style="text-decoration: none;">Website</a>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <h3 id="company-name" style="color: #fff; margin-bottom: 5px;">-</h3>
-                    <p id="company-description" style="color: #888; font-size: 0.9rem; line-height: 1.5; max-height: 80px; overflow-y: auto;">-</p>
-                </div>
-                <div class="metric-grid metric-grid-3">
-                    <div class="metric">
-                        <div class="metric-label">Setor</div>
-                        <div class="metric-value" id="profile-sector">-</div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Rentabilidade</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Industria</div>
-                        <div class="metric-value" id="profile-industry">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Pais</div>
-                        <div class="metric-value" id="profile-country">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Cidade</div>
-                        <div class="metric-value" id="profile-city">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Funcionarios</div>
-                        <div class="metric-value" id="profile-employees">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Telefone</div>
-                        <div class="metric-value" id="profile-phone">-</div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">ROE</div>
+                            <div class="metric-value" id="roe">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Margem Liquida</div>
+                            <div class="metric-value" id="profit-margin">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">EBITDA</div>
+                            <div class="metric-value" id="ebitda">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Beta</div>
+                            <div class="metric-value" id="fund-beta">-</div>
+                        </div>
                     </div>
                 </div>
-                <div style="margin-top: 15px;">
-                    <div class="metric-label" style="margin-bottom: 10px;">Principais Executivos</div>
-                    <div id="executives-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Dividendos</span>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Dividend Yield</div>
+                            <div class="metric-value positive" id="dividend-yield">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Data Dividendo</div>
+                            <div class="metric-value" id="dividend-date">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Contexto VIX</span>
+                        <span class="regime-badge" id="vix-regime">Normal</span>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">VIX Atual</div>
+                            <div class="metric-value" id="vix-current">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Media 20d</div>
+                            <div class="metric-value" id="vix-avg">-</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card" id="recommendations-card">
-                <div class="card-header">
-                    <span class="card-title">Recomendacoes de Analistas</span>
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Comparacao com Benchmark
+            </div>
+            <div class="section-grid section-grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Retorno vs <span id="benchmark-name">S&P 500</span></span>
+                        <span class="regime-badge" id="outperformance-badge">-</span>
+                    </div>
+                    <div class="comparison-bar">
+                        <span class="bar-label">Ticker</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="ticker-return-bar" style="width: 50%; background: #00d4ff;"></div>
+                        </div>
+                        <span class="bar-value" id="ticker-return-val">0%</span>
+                    </div>
+                    <div class="comparison-bar">
+                        <span class="bar-label">Benchmark</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="bench-return-bar" style="width: 50%; background: #7c3aed;"></div>
+                        </div>
+                        <span class="bar-value" id="bench-return-val">0%</span>
+                    </div>
+                    <div class="metric-grid" style="margin-top: 15px;">
+                        <div class="metric">
+                            <div class="metric-label">Correlacao</div>
+                            <div class="metric-value" id="correlation">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Outperformance</div>
+                            <div class="metric-value" id="outperformance">-</div>
+                        </div>
+                    </div>
                 </div>
-                <div id="recommendations-summary" style="display: flex; justify-content: space-around; margin-bottom: 15px;">
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;" id="rec-strong-buy">0</div>
-                        <div style="font-size: 0.75rem; color: #888;">Strong Buy</div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Retornos por Periodo</span>
                     </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #6ee7b7;" id="rec-buy">0</div>
-                        <div style="font-size: 0.75rem; color: #888;">Buy</div>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #fcd34d;" id="rec-hold">0</div>
-                        <div style="font-size: 0.75rem; color: #888;">Hold</div>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #fca5a5;" id="rec-sell">0</div>
-                        <div style="font-size: 0.75rem; color: #888;">Sell</div>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #ef4444;" id="rec-strong-sell">0</div>
-                        <div style="font-size: 0.75rem; color: #888;">Strong Sell</div>
-                    </div>
-                </div>
-                <div id="recent-actions" style="max-height: 150px; overflow-y: auto;">
+                    <div class="metric-grid" id="period-returns"></div>
                 </div>
             </div>
 
-            <div class="card" id="price-targets-card">
-                <div class="card-header">
-                    <span class="card-title">Metas de Preco (Analistas)</span>
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                Dados de Mercado e Analistas
+            </div>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Recomendacoes de Analistas</span>
+                    </div>
+                    <div class="recommendation-summary">
+                        <div class="rec-item">
+                            <div class="rec-count" style="color: #10b981;" id="rec-strong-buy">0</div>
+                            <div class="rec-label">Strong Buy</div>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-count" style="color: #6ee7b7;" id="rec-buy">0</div>
+                            <div class="rec-label">Buy</div>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-count" style="color: #fcd34d;" id="rec-hold">0</div>
+                            <div class="rec-label">Hold</div>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-count" style="color: #fca5a5;" id="rec-sell">0</div>
+                            <div class="rec-label">Sell</div>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-count" style="color: #ef4444;" id="rec-strong-sell">0</div>
+                            <div class="rec-label">Strong Sell</div>
+                        </div>
+                    </div>
+                    <div id="recent-actions" style="max-height: 150px; overflow-y: auto;"></div>
                 </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">Preco Atual</div>
-                        <div class="metric-value" id="target-current">-</div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Metas de Preco (Analistas)</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Meta Media</div>
-                        <div class="metric-value positive" id="target-mean">-</div>
+                    <div class="metric-grid">
+                        <div class="metric">
+                            <div class="metric-label">Preco Atual</div>
+                            <div class="metric-value" id="target-current">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Meta Media</div>
+                            <div class="metric-value positive" id="target-mean">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Meta Minima</div>
+                            <div class="metric-value negative" id="target-low">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Meta Maxima</div>
+                            <div class="metric-value positive" id="target-high">-</div>
+                        </div>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Meta Minima</div>
-                        <div class="metric-value negative" id="target-low">-</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Meta Maxima</div>
-                        <div class="metric-value positive" id="target-high">-</div>
+                    <div class="upside-indicator">
+                        <div class="upside-label">Potencial de Valorizacao</div>
+                        <div class="upside-value" id="target-upside">-</div>
                     </div>
                 </div>
-                <div style="margin-top: 10px; text-align: center;">
-                    <span style="color: #888; font-size: 0.85rem;">Upside/Downside: </span>
-                    <span id="target-upside" style="font-weight: 600;">-</span>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Calendario de Resultados</span>
+                    </div>
+                    <div class="metric-grid" style="margin-bottom: 15px;">
+                        <div class="metric">
+                            <div class="metric-label">Proximo Earnings</div>
+                            <div class="metric-value" id="next-earnings">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Ex-Dividendo</div>
+                            <div class="metric-value" id="ex-dividend-date">-</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 8px;">Historico de Earnings</div>
+                    <div id="earnings-history" style="max-height: 120px; overflow-y: auto;"></div>
                 </div>
             </div>
 
-            <div class="card" id="earnings-card">
-                <div class="card-header">
-                    <span class="card-title">Calendario de Resultados</span>
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                Noticias Recentes
+            </div>
+            <div class="section-grid section-grid-2">
+                <div class="card card-full">
+                    <div id="news-list"></div>
                 </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">Proximo Earnings</div>
-                        <div class="metric-value" id="next-earnings">-</div>
+            </div>
+
+            <div class="section-title backtest-section" style="display: none;" id="backtest-section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Resultados do Backtest
+            </div>
+            <div class="section-grid backtest-card" id="backtest-card">
+                <div class="card card-full">
+                    <div class="card-header">
+                        <span class="card-title">Metricas de Performance</span>
+                        <span class="regime-badge" id="strategy-name">Momentum</span>
                     </div>
-                    <div class="metric">
-                        <div class="metric-label">Data Dividendo</div>
-                        <div class="metric-value" id="dividend-date">-</div>
-                    </div>
-                </div>
-                <div style="margin-top: 15px;">
-                    <div class="metric-label" style="margin-bottom: 10px;">Historico de Earnings</div>
-                    <div id="earnings-history" style="max-height: 120px; overflow-y: auto;">
+                    <div class="metric-grid metric-grid-4">
+                        <div class="metric">
+                            <div class="metric-label">CAGR</div>
+                            <div class="metric-value" id="cagr">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Retorno Total</div>
+                            <div class="metric-value" id="total-return">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Sharpe Ratio</div>
+                            <div class="metric-value" id="sharpe">0</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Sortino Ratio</div>
+                            <div class="metric-value" id="sortino">0</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Max Drawdown</div>
+                            <div class="metric-value negative" id="max-dd">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Calmar Ratio</div>
+                            <div class="metric-value" id="calmar">0</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Win Rate</div>
+                            <div class="metric-value" id="win-rate">0%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Total de Trades</div>
+                            <div class="metric-value" id="total-trades">0</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card full-width" id="news-card">
-                <div class="card-header">
-                    <span class="card-title">Noticias Recentes</span>
-                </div>
-                <div id="news-list" style="display: grid; gap: 10px; max-height: 200px; overflow-y: auto;">
-                </div>
-            </div>
-
-            <div class="card backtest-card" id="backtest-card">
-                <div class="card-header">
-                    <span class="card-title">Resultados do Backtest</span>
-                    <span class="regime-badge" id="strategy-name">Momentum</span>
-                </div>
-                <div class="metric-grid">
-                    <div class="metric">
-                        <div class="metric-label">CAGR</div>
-                        <div class="metric-value" id="cagr">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Retorno Total</div>
-                        <div class="metric-value" id="total-return">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Sharpe Ratio</div>
-                        <div class="metric-value" id="sharpe">0</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Sortino Ratio</div>
-                        <div class="metric-value" id="sortino">0</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Max Drawdown</div>
-                        <div class="metric-value negative" id="max-dd">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Calmar Ratio</div>
-                        <div class="metric-value" id="calmar">0</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Win Rate</div>
-                        <div class="metric-value" id="win-rate">0%</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Total de Trades</div>
-                        <div class="metric-value" id="total-trades">0</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
 
         <footer>
             <p>VolatilityAwareInvestor - Sistema de Analise Quantitativa v2.0</p>
@@ -1063,8 +1305,9 @@
 
         function displayAnalysis(data) {
             hideLoading();
-            document.getElementById('results').style.display = 'grid';
+            document.getElementById('results').style.display = 'block';
             document.getElementById('backtest-card').style.display = 'none';
+            document.getElementById('backtest-section-title').style.display = 'none';
 
             document.getElementById('ticker-name').textContent = data.ticker;
             document.getElementById('current-price').textContent = formatCurrency(data.current_price);
@@ -1118,10 +1361,6 @@
             vixRegimeEl.textContent = vixRegime.text;
             vixRegimeEl.className = 'regime-badge ' + vixRegime.class;
 
-            document.getElementById('market-regime').textContent = regime.text;
-            document.getElementById('market-regime').className = 'regime-badge ' + regime.class;
-            document.getElementById('vol60').textContent = formatPercent(data.features.volatility_60d);
-
             const fund = data.fundamentals;
             document.getElementById('sector').textContent = fund.sector || '-';
             document.getElementById('market-cap').textContent = formatMarketCap(fund.market_cap);
@@ -1133,6 +1372,11 @@
             document.getElementById('roe').textContent = fund.roe ? formatPercent(fund.roe) : '-';
             document.getElementById('ebitda').textContent = formatMarketCap(fund.ebitda);
             document.getElementById('fund-beta').textContent = fund.beta ? formatNumber(fund.beta, 2) : '-';
+
+            document.getElementById('sma50').textContent = formatCurrency(data.features.sma_50);
+            document.getElementById('sma200').textContent = formatCurrency(data.features.sma_200);
+            document.getElementById('bb-upper').textContent = formatCurrency(data.features.bb_upper);
+            document.getElementById('bb-lower').textContent = formatCurrency(data.features.bb_lower);
 
             if (data.comparison) {
                 const comp = data.comparison;
@@ -1196,13 +1440,6 @@
             document.getElementById('dist-high').textContent = formatPercent(rationale.distance_to_52w_high / 100);
             document.getElementById('dist-low').textContent = formatPercent(rationale.distance_to_52w_low / 100);
 
-            document.getElementById('sma50').textContent = formatCurrency(data.features.sma_50);
-            document.getElementById('sma200').textContent = formatCurrency(data.features.sma_200);
-            document.getElementById('bb-upper').textContent = formatCurrency(data.features.bb_upper);
-            document.getElementById('bb-lower').textContent = formatCurrency(data.features.bb_lower);
-            document.getElementById('drawdown').textContent = formatPercent(data.features.drawdown);
-            document.getElementById('volume-ratio').textContent = formatNumber(data.features.volume_ratio, 2) + 'x';
-
             if (data.company_profile) {
                 const profile = data.company_profile;
                 document.getElementById('company-name').textContent = profile.name || data.ticker;
@@ -1210,9 +1447,7 @@
                 document.getElementById('profile-sector').textContent = profile.sector || '-';
                 document.getElementById('profile-industry').textContent = profile.industry || '-';
                 document.getElementById('profile-country').textContent = profile.country || '-';
-                document.getElementById('profile-city').textContent = profile.city || '-';
                 document.getElementById('profile-employees').textContent = profile.employees ? profile.employees.toLocaleString() : '-';
-                document.getElementById('profile-phone').textContent = profile.phone || '-';
                 
                 const websiteLink = document.getElementById('company-website');
                 if (profile.website) {
@@ -1227,15 +1462,15 @@
                 if (profile.officers && profile.officers.length > 0) {
                     profile.officers.forEach(officer => {
                         const div = document.createElement('div');
-                        div.style.cssText = 'background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;';
+                        div.className = 'executive-card';
                         div.innerHTML = `
-                            <div style="font-weight: 600; color: #fff;">${officer.name}</div>
-                            <div style="font-size: 0.8rem; color: #888;">${officer.title}</div>
+                            <div class="executive-name">${officer.name}</div>
+                            <div class="executive-title">${officer.title}</div>
                         `;
                         executivesList.appendChild(div);
                     });
                 } else {
-                    executivesList.innerHTML = '<div style="color: #888;">Dados nao disponiveis</div>';
+                    executivesList.innerHTML = '<div style="color: #888; text-align: center; padding: 20px;">Dados nao disponiveis</div>';
                 }
             }
 
@@ -1254,16 +1489,16 @@
                 if (rec.recentActions && rec.recentActions.length > 0) {
                     rec.recentActions.forEach(action => {
                         const div = document.createElement('div');
-                        div.style.cssText = 'display: flex; justify-content: space-between; padding: 8px; background: rgba(0,0,0,0.2); border-radius: 6px; margin-bottom: 6px;';
+                        div.className = 'action-item';
                         const gradeClass = action.action === 'upgrade' ? 'positive' : (action.action === 'downgrade' ? 'negative' : '');
                         div.innerHTML = `
-                            <span style="color: #888; font-size: 0.8rem;">${action.date} - ${action.firm}</span>
-                            <span class="${gradeClass}" style="font-weight: 600;">${action.toGrade}</span>
+                            <span class="action-info">${action.date} - ${action.firm}</span>
+                            <span class="action-grade ${gradeClass}">${action.toGrade}</span>
                         `;
                         actionsEl.appendChild(div);
                     });
                 } else {
-                    actionsEl.innerHTML = '<div style="color: #888; text-align: center;">Sem acoes recentes</div>';
+                    actionsEl.innerHTML = '<div style="color: #888; text-align: center; padding: 15px;">Sem acoes recentes</div>';
                 }
             }
 
@@ -1278,7 +1513,7 @@
                     const upside = ((pt.mean - data.current_price) / data.current_price) * 100;
                     const upsideEl = document.getElementById('target-upside');
                     upsideEl.textContent = (upside >= 0 ? '+' : '') + upside.toFixed(1) + '%';
-                    upsideEl.className = upside >= 0 ? 'positive' : 'negative';
+                    upsideEl.className = 'upside-value ' + (upside >= 0 ? 'positive' : 'negative');
                 }
             }
 
@@ -1287,6 +1522,7 @@
                 if (ed.calendar) {
                     document.getElementById('next-earnings').textContent = ed.calendar.earningsDate || '-';
                     document.getElementById('dividend-date').textContent = ed.calendar.dividendDate || '-';
+                    document.getElementById('ex-dividend-date').textContent = ed.calendar.exDividendDate || '-';
                 }
 
                 const historyEl = document.getElementById('earnings-history');
@@ -1294,16 +1530,18 @@
                 if (ed.upcomingDates && ed.upcomingDates.length > 0) {
                     ed.upcomingDates.forEach(e => {
                         const div = document.createElement('div');
-                        div.style.cssText = 'display: flex; justify-content: space-between; padding: 6px; background: rgba(0,0,0,0.2); border-radius: 6px; margin-bottom: 4px;';
+                        div.className = 'earnings-item';
                         const surprise = e.surprise != null ? `<span class="${e.surprise >= 0 ? 'positive' : 'negative'}">${e.surprise.toFixed(1)}%</span>` : '-';
                         div.innerHTML = `
-                            <span style="color: #888;">${e.date}</span>
-                            <span>Est: ${e.epsEstimate ? e.epsEstimate.toFixed(2) : '-'} | Real: ${e.epsActual ? e.epsActual.toFixed(2) : '-'} | Surprise: ${surprise}</span>
+                            <span>${e.date}</span>
+                            <span>Est: ${e.epsEstimate ? e.epsEstimate.toFixed(2) : '-'}</span>
+                            <span>Real: ${e.epsActual ? e.epsActual.toFixed(2) : '-'}</span>
+                            <span>Surpr: ${surprise}</span>
                         `;
                         historyEl.appendChild(div);
                     });
                 } else {
-                    historyEl.innerHTML = '<div style="color: #888; text-align: center;">Historico nao disponivel</div>';
+                    historyEl.innerHTML = '<div style="color: #888; text-align: center; padding: 15px;">Historico nao disponivel</div>';
                 }
             }
 
@@ -1312,16 +1550,16 @@
                 newsEl.innerHTML = '';
                 data.news.forEach(article => {
                     const div = document.createElement('div');
-                    div.style.cssText = 'background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border-left: 3px solid #00d4ff;';
+                    div.className = 'news-item';
                     const date = article.publishedAt ? new Date(article.publishedAt * 1000).toLocaleDateString('pt-BR') : '';
                     div.innerHTML = `
-                        <a href="${article.link}" target="_blank" style="color: #fff; text-decoration: none; font-weight: 500;">${article.title}</a>
-                        <div style="font-size: 0.8rem; color: #888; margin-top: 4px;">${article.publisher || ''} ${date ? '- ' + date : ''}</div>
+                        <a href="${article.link}" target="_blank" class="news-title">${article.title}</a>
+                        <div class="news-meta">${article.publisher || ''} ${date ? '- ' + date : ''}</div>
                     `;
                     newsEl.appendChild(div);
                 });
             } else {
-                document.getElementById('news-list').innerHTML = '<div style="color: #888; text-align: center;">Nenhuma noticia recente</div>';
+                document.getElementById('news-list').innerHTML = '<div style="color: #888; text-align: center; padding: 20px;">Nenhuma noticia recente</div>';
             }
         }
 
@@ -1350,8 +1588,9 @@
 
         function displayBacktest(data) {
             hideLoading();
-            document.getElementById('results').style.display = 'grid';
-            document.getElementById('backtest-card').style.display = 'block';
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('backtest-card').style.display = 'grid';
+            document.getElementById('backtest-section-title').style.display = 'flex';
 
             document.getElementById('strategy-name').textContent = data.strategy;
             
