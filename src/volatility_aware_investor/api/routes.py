@@ -111,6 +111,10 @@ class BenchmarkAnalysis(BaseModel):
     beta: Optional[float] = None
     sector: Optional[str] = None
     pe_ratio: Optional[float] = None
+    pb_ratio: Optional[float] = None
+    roe: Optional[float] = None
+    profit_margin: Optional[float] = None
+    ebitda: Optional[float] = None
     dividend_yield: Optional[float] = None
     market_cap: Optional[float] = None
     correlation_with_ticker: float
@@ -365,6 +369,10 @@ def analyze_single_benchmark(bench_ticker: str, main_df: pd.DataFrame, start: st
             beta=safe_float(bench_info.get("beta"), None),
             sector=bench_info.get("sector"),
             pe_ratio=safe_float(bench_info.get("trailingPE"), None),
+            pb_ratio=safe_float(bench_info.get("priceToBook"), None),
+            roe=safe_float(bench_info.get("returnOnEquity"), None),
+            profit_margin=safe_float(bench_info.get("profitMargins"), None),
+            ebitda=safe_float(bench_info.get("ebitda"), None),
             dividend_yield=safe_float(bench_info.get("dividendYield"), None),
             market_cap=safe_float(bench_info.get("marketCap"), None),
             correlation_with_ticker=safe_float(correlation, 0),

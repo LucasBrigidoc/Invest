@@ -807,77 +807,88 @@
             margin-top: 18px;
         }
 
-        .benchmark-card {
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1200px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-card {
             background: rgba(255, 255, 255, 0.03);
             border-radius: 16px;
             padding: 22px;
             border: 1px solid rgba(255, 255, 255, 0.06);
-            margin-bottom: 20px;
             transition: all 0.3s;
         }
 
-        .benchmark-card:hover {
+        .comparison-card:hover {
             border-color: rgba(124, 58, 237, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
         }
 
-        .benchmark-header {
+        .comparison-card.main-ticker {
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .comparison-card.benchmark {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .comparison-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             padding-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .benchmark-title {
+        .comparison-title {
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .benchmark-ticker-badge {
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
-            color: white;
-            padding: 6px 14px;
+        .comparison-ticker-badge {
+            padding: 8px 16px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 1rem;
         }
 
-        .benchmark-name {
+        .comparison-ticker-badge.main {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .comparison-ticker-badge.bench {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .comparison-name {
             font-size: 1rem;
             color: #ccc;
             font-weight: 500;
         }
 
-        .benchmark-price {
-            font-size: 1.3rem;
+        .comparison-price {
+            font-size: 1.5rem;
             font-weight: 700;
             color: #fff;
         }
 
-        .benchmark-metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        @media (max-width: 1200px) {
-            .benchmark-metrics-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .benchmark-metrics-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .benchmark-section-label {
-            font-size: 0.75rem;
+        .comparison-section-label {
+            font-size: 0.7rem;
             color: #888;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -885,6 +896,45 @@
             margin-bottom: 10px;
             padding-bottom: 6px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comparison-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .comparison-summary {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .summary-value {
+            font-size: 1.3rem;
+            font-weight: 700;
         }
 
         .outperformance-positive {
@@ -1087,12 +1137,6 @@
                     </div>
                 </div>
             </div>
-
-            <div class="section-title" id="comparison-section-title" style="display: none;">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                Comparacao Completa com Benchmarks
-            </div>
-            <div id="benchmarks-comparison-container"></div>
 
             <div class="section-title">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1342,6 +1386,12 @@
                 </div>
             </div>
 
+            <div class="section-title" id="comparison-section-title" style="display: none;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Comparacao Lado a Lado
+            </div>
+            <div id="benchmarks-comparison-container"></div>
+
         </div>
 
         <footer>
@@ -1553,59 +1603,179 @@
                 const container = document.getElementById('benchmarks-comparison-container');
                 container.innerHTML = '';
                 
+                const mainTicker = data.ticker;
+                const mainName = data.company_profile?.name || mainTicker;
+                const mainPrice = data.current_price;
+                const mainFund = data.fundamentals;
+                const mainRisk = data.risk_metrics;
+                const mainFeatures = data.features;
+                
                 data.benchmarks_analysis.forEach(bench => {
                     const outperfClass = bench.outperformance >= 0 ? 'outperformance-positive' : 'outperformance-negative';
                     const outperfText = bench.outperformance >= 0 ? 'Superou' : 'Abaixo';
                     
-                    let periodReturnsHtml = '';
-                    if (bench.period_returns) {
-                        for (const [period, ret] of Object.entries(bench.period_returns)) {
-                            const retClass = ret >= 0 ? 'positive' : 'negative';
-                            periodReturnsHtml += `
-                                <div class="metric">
-                                    <div class="metric-label">${period.toUpperCase()}</div>
-                                    <div class="metric-value ${retClass}">${formatPercent(ret)}</div>
-                                </div>
-                            `;
-                        }
-                    }
+                    const summaryDiv = document.createElement('div');
+                    summaryDiv.className = 'comparison-summary';
+                    summaryDiv.innerHTML = `
+                        <div class="summary-item">
+                            <div class="summary-label">Correlacao</div>
+                            <div class="summary-value">${formatNumber(bench.correlation_with_ticker, 3)}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Outperformance</div>
+                            <div class="summary-value ${bench.outperformance >= 0 ? 'positive' : 'negative'}">${formatPercent(bench.outperformance)}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">${mainTicker} Retorno</div>
+                            <div class="summary-value ${data.comparison?.total_return_ticker >= 0 ? 'positive' : 'negative'}">${data.comparison ? formatPercent(data.comparison.total_return_ticker) : '-'}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">${bench.ticker} Retorno</div>
+                            <div class="summary-value ${bench.total_return >= 0 ? 'positive' : 'negative'}">${formatPercent(bench.total_return)}</div>
+                        </div>
+                    `;
+                    container.appendChild(summaryDiv);
                     
-                    const card = document.createElement('div');
-                    card.className = 'benchmark-card';
-                    card.innerHTML = `
-                        <div class="benchmark-header">
-                            <div class="benchmark-title">
-                                <span class="benchmark-ticker-badge">${bench.ticker}</span>
-                                <span class="benchmark-name">${bench.name || bench.ticker}</span>
+                    const comparisonContainer = document.createElement('div');
+                    comparisonContainer.className = 'comparison-container';
+                    
+                    const mainCard = document.createElement('div');
+                    mainCard.className = 'comparison-card main-ticker';
+                    mainCard.innerHTML = `
+                        <div class="comparison-header">
+                            <div class="comparison-title">
+                                <span class="comparison-ticker-badge main">${mainTicker}</span>
+                                <span class="comparison-name">${mainName}</span>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 15px;">
-                                <span class="benchmark-price">${formatCurrency(bench.current_price)}</span>
-                                <span class="regime-badge ${outperfClass}">${outperfText} ${formatPercent(bench.outperformance)}</span>
+                            <span class="comparison-price">${formatCurrency(mainPrice)}</span>
+                        </div>
+                        
+                        <div class="comparison-section-label">Indicadores Fundamentalistas</div>
+                        <div class="comparison-metrics-grid">
+                            <div class="metric">
+                                <div class="metric-label">P/L (P/E)</div>
+                                <div class="metric-value">${mainFund.pe_ratio ? formatNumber(mainFund.pe_ratio, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">P/VP (P/B)</div>
+                                <div class="metric-value">${mainFund.pb_ratio ? formatNumber(mainFund.pb_ratio, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">ROE</div>
+                                <div class="metric-value">${mainFund.roe ? formatPercent(mainFund.roe) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Margem Liquida</div>
+                                <div class="metric-value">${mainFund.profit_margin ? formatPercent(mainFund.profit_margin) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">EBITDA</div>
+                                <div class="metric-value">${formatMarketCap(mainFund.ebitda)}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Dividend Yield</div>
+                                <div class="metric-value positive">${mainFund.dividend_yield ? formatPercent(mainFund.dividend_yield) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Beta</div>
+                                <div class="metric-value">${mainFund.beta ? formatNumber(mainFund.beta, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Market Cap</div>
+                                <div class="metric-value">${formatMarketCap(mainFund.market_cap)}</div>
                             </div>
                         </div>
                         
-                        <div class="benchmark-section-label">Performance e Retorno</div>
-                        <div class="benchmark-metrics-grid">
+                        <div class="comparison-section-label">Indicadores Tecnicos</div>
+                        <div class="comparison-metrics-grid">
                             <div class="metric">
-                                <div class="metric-label">Retorno Total</div>
-                                <div class="metric-value ${bench.total_return >= 0 ? 'positive' : 'negative'}">${formatPercent(bench.total_return)}</div>
+                                <div class="metric-label">Volatilidade</div>
+                                <div class="metric-value">${mainFeatures.volatility_20d ? formatPercent(mainFeatures.volatility_20d) : '-'}</div>
                             </div>
                             <div class="metric">
-                                <div class="metric-label">Correlacao</div>
-                                <div class="metric-value">${formatNumber(bench.correlation_with_ticker, 3)}</div>
+                                <div class="metric-label">Momentum</div>
+                                <div class="metric-value ${mainFeatures.momentum >= 0 ? 'positive' : 'negative'}">${mainFeatures.momentum ? formatPercent(mainFeatures.momentum) : '-'}</div>
                             </div>
                             <div class="metric">
-                                <div class="metric-label">Outperformance</div>
-                                <div class="metric-value ${bench.outperformance >= 0 ? 'positive' : 'negative'}">${formatPercent(bench.outperformance)}</div>
+                                <div class="metric-label">RSI</div>
+                                <div class="metric-value">${mainFeatures.rsi ? formatNumber(mainFeatures.rsi, 1) : '-'}</div>
                             </div>
                             <div class="metric">
                                 <div class="metric-label">Max Drawdown</div>
-                                <div class="metric-value negative">${bench.max_drawdown != null ? formatPercent(bench.max_drawdown) : '-'}</div>
+                                <div class="metric-value negative">${mainFeatures.max_drawdown ? formatPercent(mainFeatures.max_drawdown) : '-'}</div>
                             </div>
                         </div>
                         
-                        <div class="benchmark-section-label">Indicadores Tecnicos</div>
-                        <div class="benchmark-metrics-grid">
+                        <div class="comparison-section-label">Metricas de Risco</div>
+                        <div class="comparison-metrics-grid">
+                            <div class="metric">
+                                <div class="metric-label">Sharpe Ratio</div>
+                                <div class="metric-value">${mainRisk.sharpe_ratio ? formatNumber(mainRisk.sharpe_ratio, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Sortino Ratio</div>
+                                <div class="metric-value">${mainRisk.sortino_ratio ? formatNumber(mainRisk.sortino_ratio, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">VaR (95%)</div>
+                                <div class="metric-value negative">${mainRisk.var_95 ? formatPercent(mainRisk.var_95) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">CVaR (95%)</div>
+                                <div class="metric-value negative">${mainRisk.cvar_95 ? formatPercent(mainRisk.cvar_95) : '-'}</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    const benchCard = document.createElement('div');
+                    benchCard.className = 'comparison-card benchmark';
+                    benchCard.innerHTML = `
+                        <div class="comparison-header">
+                            <div class="comparison-title">
+                                <span class="comparison-ticker-badge bench">${bench.ticker}</span>
+                                <span class="comparison-name">${bench.name || bench.ticker}</span>
+                            </div>
+                            <span class="comparison-price">${formatCurrency(bench.current_price)}</span>
+                        </div>
+                        
+                        <div class="comparison-section-label">Indicadores Fundamentalistas</div>
+                        <div class="comparison-metrics-grid">
+                            <div class="metric">
+                                <div class="metric-label">P/L (P/E)</div>
+                                <div class="metric-value">${bench.pe_ratio != null ? formatNumber(bench.pe_ratio, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">P/VP (P/B)</div>
+                                <div class="metric-value">${bench.pb_ratio != null ? formatNumber(bench.pb_ratio, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">ROE</div>
+                                <div class="metric-value">${bench.roe != null ? formatPercent(bench.roe) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Margem Liquida</div>
+                                <div class="metric-value">${bench.profit_margin != null ? formatPercent(bench.profit_margin) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">EBITDA</div>
+                                <div class="metric-value">${bench.ebitda != null ? formatMarketCap(bench.ebitda) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Dividend Yield</div>
+                                <div class="metric-value positive">${bench.dividend_yield != null ? formatPercent(bench.dividend_yield) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Beta</div>
+                                <div class="metric-value">${bench.beta != null ? formatNumber(bench.beta, 2) : '-'}</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Market Cap</div>
+                                <div class="metric-value">${bench.market_cap != null ? formatMarketCap(bench.market_cap) : '-'}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-section-label">Indicadores Tecnicos</div>
+                        <div class="comparison-metrics-grid">
                             <div class="metric">
                                 <div class="metric-label">Volatilidade</div>
                                 <div class="metric-value">${bench.volatility != null ? formatPercent(bench.volatility) : '-'}</div>
@@ -1619,13 +1789,13 @@
                                 <div class="metric-value">${bench.rsi != null ? formatNumber(bench.rsi, 1) : '-'}</div>
                             </div>
                             <div class="metric">
-                                <div class="metric-label">VaR (95%)</div>
-                                <div class="metric-value negative">${bench.var_95 != null ? formatPercent(bench.var_95) : '-'}</div>
+                                <div class="metric-label">Max Drawdown</div>
+                                <div class="metric-value negative">${bench.max_drawdown != null ? formatPercent(bench.max_drawdown) : '-'}</div>
                             </div>
                         </div>
                         
-                        <div class="benchmark-section-label">Metricas de Risco</div>
-                        <div class="benchmark-metrics-grid">
+                        <div class="comparison-section-label">Metricas de Risco</div>
+                        <div class="comparison-metrics-grid">
                             <div class="metric">
                                 <div class="metric-label">Sharpe Ratio</div>
                                 <div class="metric-value">${bench.sharpe_ratio != null ? formatNumber(bench.sharpe_ratio, 2) : '-'}</div>
@@ -1635,37 +1805,19 @@
                                 <div class="metric-value">${bench.sortino_ratio != null ? formatNumber(bench.sortino_ratio, 2) : '-'}</div>
                             </div>
                             <div class="metric">
-                                <div class="metric-label">Beta</div>
-                                <div class="metric-value">${bench.beta != null ? formatNumber(bench.beta, 2) : '-'}</div>
+                                <div class="metric-label">VaR (95%)</div>
+                                <div class="metric-value negative">${bench.var_95 != null ? formatPercent(bench.var_95) : '-'}</div>
                             </div>
                             <div class="metric">
                                 <div class="metric-label">Setor</div>
                                 <div class="metric-value" style="font-size: 0.85rem;">${bench.sector || '-'}</div>
                             </div>
                         </div>
-                        
-                        <div class="benchmark-section-label">Fundamentalista</div>
-                        <div class="benchmark-metrics-grid">
-                            <div class="metric">
-                                <div class="metric-label">P/E Ratio</div>
-                                <div class="metric-value">${bench.pe_ratio != null ? formatNumber(bench.pe_ratio, 2) : '-'}</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-label">Dividend Yield</div>
-                                <div class="metric-value">${bench.dividend_yield != null ? formatPercent(bench.dividend_yield) : '-'}</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-label">Market Cap</div>
-                                <div class="metric-value">${bench.market_cap != null ? formatMarketCap(bench.market_cap) : '-'}</div>
-                            </div>
-                        </div>
-                        
-                        ${periodReturnsHtml ? `
-                        <div class="benchmark-section-label">Retornos por Periodo</div>
-                        <div class="benchmark-metrics-grid">${periodReturnsHtml}</div>
-                        ` : ''}
                     `;
-                    container.appendChild(card);
+                    
+                    comparisonContainer.appendChild(mainCard);
+                    comparisonContainer.appendChild(benchCard);
+                    container.appendChild(comparisonContainer);
                 });
             } else {
                 document.getElementById('comparison-section-title').style.display = 'none';
