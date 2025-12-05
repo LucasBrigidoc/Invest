@@ -1013,6 +1013,56 @@
             opacity: 0.8;
         }
 
+        .benchmark-comparison-wrapper {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .benchmark-comparison-wrapper:last-child {
+            margin-bottom: 0;
+        }
+
+        .benchmark-comparison-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .comparison-vs {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .comparison-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .comparison-badge.positive {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .comparison-badge.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
         .comparison-content {
             background: rgba(255, 255, 255, 0.03);
             border-radius: 16px;
@@ -1840,6 +1890,18 @@
                         return `<span class="comparison-indicator indicator-neutral">Igual</span>`;
                     }
                     
+                    const wrapperDiv = document.createElement('div');
+                    wrapperDiv.className = 'benchmark-comparison-wrapper';
+                    wrapperDiv.id = `benchmark-wrapper-${index}`;
+                    
+                    const titleDiv = document.createElement('div');
+                    titleDiv.className = 'benchmark-comparison-title';
+                    titleDiv.innerHTML = `
+                        <span class="comparison-vs">${mainTicker} vs ${bench.ticker}</span>
+                        <span class="comparison-badge ${bench.outperformance >= 0 ? 'positive' : 'negative'}">${bench.outperformance >= 0 ? mainTicker + ' Vencedor' : bench.ticker + ' Vencedor'}</span>
+                    `;
+                    wrapperDiv.appendChild(titleDiv);
+                    
                     const summaryDiv = document.createElement('div');
                     summaryDiv.className = 'comparison-overview';
                     summaryDiv.innerHTML = `
@@ -1856,7 +1918,7 @@
                             <div class="overview-value">${bench.outperformance >= 0 ? mainTicker : bench.ticker}</div>
                         </div>
                     `;
-                    container.appendChild(summaryDiv);
+                    wrapperDiv.appendChild(summaryDiv);
                     
                     const tabsDiv = document.createElement('div');
                     tabsDiv.className = 'comparison-tabs';
@@ -1870,7 +1932,7 @@
                             <span class="comparison-tab-price">${formatCurrency(bench.current_price)}</span>
                         </div>
                     `;
-                    container.appendChild(tabsDiv);
+                    wrapperDiv.appendChild(tabsDiv);
                     
                     const metrics = [
                         { category: 'VALUATION (Valor)', name: null },
@@ -1947,7 +2009,9 @@
                     contentDiv.className = 'comparison-content';
                     contentDiv.id = `comparison-content-${index}`;
                     contentDiv.innerHTML = metricsHTML;
-                    container.appendChild(contentDiv);
+                    wrapperDiv.appendChild(contentDiv);
+                    
+                    container.appendChild(wrapperDiv);
                 });
             } else {
                 document.getElementById('comparison-section-title').style.display = 'none';
