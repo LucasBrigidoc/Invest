@@ -46,15 +46,22 @@ python main.py --cli report AAPL
 
 | Endpoint | Description |
 |----------|-------------|
-| GET /analyze?ticker=AAPL | Analyze stock and get trading signal |
+| GET /analyze?ticker=AAPL&benchmark=^GSPC | Enhanced analysis with custom benchmark comparison |
 | GET /backtest?ticker=AAPL&strategy=momentum | Run strategy backtest |
 | GET /report?ticker=AAPL | Generate investment report |
+| GET /chart/{ticker} | Generate price chart with indicators |
+| GET /tickers/info?ticker=AAPL | Get fundamental stock information |
 | GET /health | Health check |
 
 ## Key Features
 
 - **ETL Pipeline**: Yahoo Finance data with CSV caching
 - **Feature Engineering**: Returns, volatilities, ATR, MAs, momentum, RSI, drawdown, beta
+- **Advanced Risk Metrics**: VaR (95/99), CVaR, Sharpe Ratio, Sortino Ratio, Alpha
+- **Macro Context**: VIX integration for market fear gauge and regime detection
+- **Fundamentals**: Market cap, P/E ratios, margins, sector, growth metrics
+- **Custom Benchmark Comparison**: User-selectable benchmark with outperformance tracking
+- **Signal Rationale**: Detailed reasoning with support/resistance levels
 - **Regime Detection**: KMeans clustering (low-vol, high-vol, trending)
 - **Strategies**: Momentum + Vol Targeting, Regime-aware Ensemble
 - **Backtesting**: Transaction costs, CAGR, Sharpe, Sortino, Max DD, CVaR
