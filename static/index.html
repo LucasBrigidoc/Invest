@@ -1029,6 +1029,49 @@
                 </div>
             </div>
 
+            <div class="section-title" id="comparison-section-title" style="display: none;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Comparacao com Benchmark
+            </div>
+            <div class="section-grid section-grid-2" id="comparison-section" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Retorno vs <span id="benchmark-name">S&P 500</span></span>
+                        <span class="regime-badge" id="outperformance-badge">-</span>
+                    </div>
+                    <div class="comparison-bar">
+                        <span class="bar-label">Ticker</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="ticker-return-bar" style="width: 50%; background: #00d4ff;"></div>
+                        </div>
+                        <span class="bar-value" id="ticker-return-val">0%</span>
+                    </div>
+                    <div class="comparison-bar">
+                        <span class="bar-label">Benchmark</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="bench-return-bar" style="width: 50%; background: #7c3aed;"></div>
+                        </div>
+                        <span class="bar-value" id="bench-return-val">0%</span>
+                    </div>
+                    <div class="metric-grid" style="margin-top: 15px;">
+                        <div class="metric">
+                            <div class="metric-label">Correlacao</div>
+                            <div class="metric-value" id="correlation">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Outperformance</div>
+                            <div class="metric-value" id="outperformance">-</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Retornos por Periodo</span>
+                    </div>
+                    <div class="metric-grid" id="period-returns"></div>
+                </div>
+            </div>
+
             <div class="section-title">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 Justificativa do Sinal
@@ -1193,49 +1236,6 @@
                             <div class="metric-value" id="vix-avg">-</div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="section-title" id="comparison-section-title" style="display: none;">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                Comparacao com Benchmark
-            </div>
-            <div class="section-grid section-grid-2" id="comparison-section" style="display: none;">
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Retorno vs <span id="benchmark-name">S&P 500</span></span>
-                        <span class="regime-badge" id="outperformance-badge">-</span>
-                    </div>
-                    <div class="comparison-bar">
-                        <span class="bar-label">Ticker</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" id="ticker-return-bar" style="width: 50%; background: #00d4ff;"></div>
-                        </div>
-                        <span class="bar-value" id="ticker-return-val">0%</span>
-                    </div>
-                    <div class="comparison-bar">
-                        <span class="bar-label">Benchmark</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" id="bench-return-bar" style="width: 50%; background: #7c3aed;"></div>
-                        </div>
-                        <span class="bar-value" id="bench-return-val">0%</span>
-                    </div>
-                    <div class="metric-grid" style="margin-top: 15px;">
-                        <div class="metric">
-                            <div class="metric-label">Correlacao</div>
-                            <div class="metric-value" id="correlation">-</div>
-                        </div>
-                        <div class="metric">
-                            <div class="metric-label">Outperformance</div>
-                            <div class="metric-value" id="outperformance">-</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Retornos por Periodo</span>
-                    </div>
-                    <div class="metric-grid" id="period-returns"></div>
                 </div>
             </div>
 
