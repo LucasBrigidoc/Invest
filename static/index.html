@@ -668,9 +668,9 @@
                 </div>
             </div>
 
-            <div class="card" id="fundamentals-card">
+            <div class="card full-width" id="fundamentals-card">
                 <div class="card-header">
-                    <span class="card-title">Fundamentalista</span>
+                    <span class="card-title">Indicadores Fundamentalistas</span>
                     <span class="sector-badge" id="sector">-</span>
                 </div>
                 <div class="metric-grid metric-grid-3">
@@ -679,24 +679,36 @@
                         <div class="metric-value" id="market-cap">-</div>
                     </div>
                     <div class="metric">
-                        <div class="metric-label">P/E</div>
+                        <div class="metric-label">P/L (P/E)</div>
                         <div class="metric-value" id="pe-ratio">-</div>
                     </div>
                     <div class="metric">
-                        <div class="metric-label">P/E Forward</div>
-                        <div class="metric-value" id="forward-pe">-</div>
+                        <div class="metric-label">P/VP (P/B)</div>
+                        <div class="metric-value" id="pb-ratio">-</div>
                     </div>
                     <div class="metric">
-                        <div class="metric-label">P/B</div>
-                        <div class="metric-value" id="pb-ratio">-</div>
+                        <div class="metric-label">ROE</div>
+                        <div class="metric-value" id="roe">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Margem Liquida</div>
+                        <div class="metric-value" id="profit-margin">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">EBITDA</div>
+                        <div class="metric-value" id="ebitda">-</div>
                     </div>
                     <div class="metric">
                         <div class="metric-label">Dividend Yield</div>
                         <div class="metric-value" id="dividend-yield">-</div>
                     </div>
                     <div class="metric">
-                        <div class="metric-label">Profit Margin</div>
-                        <div class="metric-value" id="profit-margin">-</div>
+                        <div class="metric-label">Beta</div>
+                        <div class="metric-value" id="fund-beta">-</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">P/E Forward</div>
+                        <div class="metric-value" id="forward-pe">-</div>
                     </div>
                 </div>
             </div>
@@ -989,6 +1001,9 @@
             document.getElementById('pb-ratio').textContent = fund.pb_ratio ? formatNumber(fund.pb_ratio, 2) : '-';
             document.getElementById('dividend-yield').textContent = fund.dividend_yield ? formatPercent(fund.dividend_yield) : '-';
             document.getElementById('profit-margin').textContent = fund.profit_margin ? formatPercent(fund.profit_margin) : '-';
+            document.getElementById('roe').textContent = fund.roe ? formatPercent(fund.roe) : '-';
+            document.getElementById('ebitda').textContent = formatMarketCap(fund.ebitda);
+            document.getElementById('fund-beta').textContent = fund.beta ? formatNumber(fund.beta, 2) : '-';
 
             if (data.comparison) {
                 const comp = data.comparison;

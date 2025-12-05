@@ -184,7 +184,7 @@ class YFinanceProvider(DataProvider):
             relevant_fields = [
                 "longName", "shortName", "symbol", "currency",
                 "sector", "industry", "country",
-                "marketCap", "enterpriseValue",
+                "marketCap", "enterpriseValue", "ebitda",
                 "trailingPE", "forwardPE", "pegRatio",
                 "priceToBook", "priceToSalesTrailing12Months",
                 "dividendYield", "payoutRatio",

@@ -81,6 +81,8 @@ class Fundamentals(BaseModel):
     beta: Optional[float] = None
     profit_margin: Optional[float] = None
     revenue_growth: Optional[float] = None
+    roe: Optional[float] = None
+    ebitda: Optional[float] = None
 
 
 class ComparisonData(BaseModel):
@@ -320,7 +322,9 @@ async def analyze_ticker(
                 industry=stock_info.get("industry"),
                 beta=safe_float(stock_info.get("beta"), None),
                 profit_margin=safe_float(stock_info.get("profitMargins"), None),
-                revenue_growth=safe_float(stock_info.get("revenueGrowth"), None)
+                revenue_growth=safe_float(stock_info.get("revenueGrowth"), None),
+                roe=safe_float(stock_info.get("returnOnEquity"), None),
+                ebitda=safe_float(stock_info.get("ebitda"), None)
             ),
             comparison=comparison_data,
             signal_rationale=SignalRationale(
