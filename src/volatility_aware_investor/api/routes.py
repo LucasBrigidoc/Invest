@@ -334,10 +334,22 @@ def analyze_single_benchmark(bench_ticker: str, main_df: pd.DataFrame, start: st
         main_returns = main_df[main_price_col].pct_change().dropna()
         bench_returns = bench_df[price_col].pct_change().dropna()
         
+        def normalize_index(series):
+            """Normalize index to timezone-naive DatetimeIndex."""
+            idx = series.index
+            if isinstance(idx, pd.DatetimeIndex):
+                if idx.tz is not None:
+                    return series.set_axis(idx.tz_convert(None))
+            return series
+        
+        main_returns = normalize_index(main_returns)
+        bench_returns = normalize_index(bench_returns)
+        
         common_index = main_returns.index.intersection(bench_returns.index)
         if len(common_index) > 10:
             correlation = float(main_returns.loc[common_index].corr(bench_returns.loc[common_index]))
         else:
+            logger.debug(f"Insufficient common dates for correlation ({len(common_index)} < 10)")
             correlation = 0.0
         
         total_return_main = (main_df[main_price_col].iloc[-1] / main_df[main_price_col].iloc[0] - 1)
