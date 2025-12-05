@@ -59,7 +59,7 @@ python main.py --cli report AAPL
 - **Feature Engineering**: Returns, volatilities, ATR, MAs, momentum, RSI, drawdown, beta
 - **Advanced Risk Metrics**: VaR (95/99), CVaR, Sharpe Ratio, Sortino Ratio, Alpha
 - **Macro Context**: VIX integration for market fear gauge and regime detection
-- **Fundamentals**: Market cap, P/E ratios, margins, sector, growth metrics
+- **Fundamentals**: Market cap, P/L (P/E), P/VP (P/B), ROE, Margem Líquida, EBITDA, Dividend Yield, Beta
 - **Custom Benchmark Comparison**: User-selectable benchmark with outperformance tracking
 - **Signal Rationale**: Detailed reasoning with support/resistance levels
 - **Regime Detection**: KMeans clustering (low-vol, high-vol, trending)
