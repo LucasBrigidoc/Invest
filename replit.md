@@ -2,7 +2,7 @@
 
 ## Overview
 
-A comprehensive Python quantitative trading system for analyzing stocks in volatile markets. The system fetches data from Yahoo Finance, calculates technical indicators, detects market regimes, runs backtests, and generates automated investment reports via a REST API.
+A comprehensive Python quantitative trading system for analyzing stocks in volatile markets. The system fetches data from Yahoo Finance, calculates technical indicators, detects market regimes, runs backtests, and generates automated investment reports via a REST API with a modern web interface.
 
 ## Project Structure
 
@@ -18,6 +18,7 @@ src/volatility_aware_investor/  # Main package
   ├── cli/                      # Command-line interface
   └── utils/                    # Configuration and logging
 
+static/                         # Web interface (HTML/CSS/JS)
 tests/                          # Unit tests (pytest)
 notebooks/                      # Demo Jupyter notebooks
 data/                           # Cached CSV data

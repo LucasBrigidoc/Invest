@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolatilityAwareInvestor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            width: 200px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: #666;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            border: 2px solid #7c3aed;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(124, 58, 237, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-tertiary {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 2px solid #10b981;
+        }
+
+        .btn-tertiary:hover {
+            background: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .signal-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .signal-long {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+        }
+
+        .signal-short {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+        }
+
+        .signal-neutral {
+            background: rgba(156, 163, 175, 0.2);
+            color: #d1d5db;
+            border: 1px solid #6b7280;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .metric {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .metric-value.positive {
+            color: #6ee7b7;
+        }
+
+        .metric-value.negative {
+            color: #fca5a5;
+        }
+
+        .regime-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .regime-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+        }
+
+        .regime-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .regime-trending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fcd34d;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #00d4ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            border-radius: 12px;
+            padding: 20px;
+            color: #fca5a5;
+            text-align: center;
+            display: none;
+        }
+
+        .backtest-card {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .backtest-card {
+                grid-column: span 1;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .input-group input {
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .risk-levels {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .risk-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .risk-label {
+            color: #888;
+        }
+
+        .risk-value {
+            font-weight: 600;
+        }
+
+        .stop-loss {
+            color: #fca5a5;
+        }
+
+        .take-profit {
+            color: #6ee7b7;
+        }
+
+        .quick-tickers {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quick-ticker {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .quick-ticker:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+
+        .position-bar {
+            margin-top: 15px;
+        }
+
+        .position-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .position-bar-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .position-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VolatilityAwareInvestor</h1>
+            <p>Sistema de Analise Quantitativa para Mercados Volateis</p>
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <div class="input-group">
+                    <input type="text" id="ticker" placeholder="Digite o ticker (ex: AAPL)" value="AAPL">
+                </div>
+                <button class="btn btn-primary" onclick="analyzeStock()">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Analisar
+                </button>
+                <button class="btn btn-secondary" onclick="runBacktest()">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    Backtest
+                </button>
+                <button class="btn btn-tertiary" onclick="generateReport()">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Relatorio
+                </button>
+            </div>
+            <div class="quick-tickers">
+                <span class="quick-ticker" onclick="setTicker('AAPL')">AAPL</span>
+                <span class="quick-ticker" onclick="setTicker('GOOGL')">GOOGL</span>
+                <span class="quick-ticker" onclick="setTicker('MSFT')">MSFT</span>
+                <span class="quick-ticker" onclick="setTicker('TSLA')">TSLA</span>
+                <span class="quick-ticker" onclick="setTicker('PETR4.SA')">PETR4.SA</span>
+                <span class="quick-ticker" onclick="setTicker('VALE3.SA')">VALE3.SA</span>
+            </div>
+        </section>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analisando dados do mercado...</p>
+        </div>
+
+        <div class="error-message" id="error"></div>
+
+        <section class="results-section" id="results" style="display: none;">
+            <div class="card" id="analysis-card">
+                <div class="card-header">
+                    <span class="card-title" id="ticker-name">AAPL</span>
+                    <span class="signal-badge signal-long" id="signal-badge">LONG</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">Preco Atual</div>
+                        <div class="metric-value" id="current-price">$0.00</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Regime de Mercado</div>
+                        <div class="metric-value">
+                            <span class="regime-badge regime-low" id="regime">Baixa Vol</span>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Volatilidade (20d)</div>
+                        <div class="metric-value" id="volatility">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Momentum (21d)</div>
+                        <div class="metric-value" id="momentum">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">RSI (14)</div>
+                        <div class="metric-value" id="rsi">50</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">ATR (14)</div>
+                        <div class="metric-value" id="atr">$0.00</div>
+                    </div>
+                </div>
+                <div class="position-bar">
+                    <div class="position-bar-label">
+                        <span>Tamanho da Posicao</span>
+                        <span id="position-size-text">0%</span>
+                    </div>
+                    <div class="position-bar-track">
+                        <div class="position-bar-fill" id="position-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="risk-levels">
+                    <div class="risk-item">
+                        <span class="risk-label">Stop Loss</span>
+                        <span class="risk-value stop-loss" id="stop-loss">$0.00</span>
+                    </div>
+                    <div class="risk-item">
+                        <span class="risk-label">Take Profit</span>
+                        <span class="risk-value take-profit" id="take-profit">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="indicators-card">
+                <div class="card-header">
+                    <span class="card-title">Indicadores Tecnicos</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">SMA 50</div>
+                        <div class="metric-value" id="sma50">$0.00</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">SMA 200</div>
+                        <div class="metric-value" id="sma200">$0.00</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Drawdown Atual</div>
+                        <div class="metric-value" id="drawdown">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Volume Ratio</div>
+                        <div class="metric-value" id="volume-ratio">1.0x</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Beta</div>
+                        <div class="metric-value" id="beta">1.0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Tendencia</div>
+                        <div class="metric-value" id="trend">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card backtest-card" id="backtest-card" style="display: none;">
+                <div class="card-header">
+                    <span class="card-title">Resultados do Backtest</span>
+                    <span class="regime-badge" id="strategy-name">Momentum</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <div class="metric-label">CAGR</div>
+                        <div class="metric-value" id="cagr">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Retorno Total</div>
+                        <div class="metric-value" id="total-return">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Sharpe Ratio</div>
+                        <div class="metric-value" id="sharpe">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Sortino Ratio</div>
+                        <div class="metric-value" id="sortino">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Max Drawdown</div>
+                        <div class="metric-value negative" id="max-dd">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Calmar Ratio</div>
+                        <div class="metric-value" id="calmar">0</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Win Rate</div>
+                        <div class="metric-value" id="win-rate">0%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Total de Trades</div>
+                        <div class="metric-value" id="total-trades">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>VolatilityAwareInvestor - Sistema de Analise Quantitativa</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = '';
+
+        function setTicker(ticker) {
+            document.getElementById('ticker').value = ticker;
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function showError(message) {
+            hideLoading();
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('error').textContent = message;
+        }
+
+        function formatCurrency(value) {
+            return '$' + value.toFixed(2);
+        }
+
+        function formatPercent(value) {
+            return (value * 100).toFixed(2) + '%';
+        }
+
+        async function analyzeStock() {
+            const ticker = document.getElementById('ticker').value.trim().toUpperCase();
+            if (!ticker) {
+                showError('Por favor, digite um ticker valido.');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_BASE}/analyze?ticker=${ticker}`);
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erro ao analisar o ticker');
+                }
+
+                const data = await response.json();
+                displayAnalysis(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        function displayAnalysis(data) {
+            hideLoading();
+            document.getElementById('results').style.display = 'grid';
+            document.getElementById('backtest-card').style.display = 'none';
+
+            document.getElementById('ticker-name').textContent = data.ticker;
+            document.getElementById('current-price').textContent = formatCurrency(data.current_price);
+            
+            const signalBadge = document.getElementById('signal-badge');
+            signalBadge.textContent = data.signal;
+            signalBadge.className = 'signal-badge signal-' + data.signal.toLowerCase();
+
+            const regimeEl = document.getElementById('regime');
+            const regimeMap = {
+                'low_volatility': { text: 'Baixa Vol', class: 'regime-low' },
+                'high_volatility': { text: 'Alta Vol', class: 'regime-high' },
+                'trending': { text: 'Tendencia', class: 'regime-trending' }
+            };
+            const regime = regimeMap[data.regime] || { text: data.regime, class: 'regime-low' };
+            regimeEl.textContent = regime.text;
+            regimeEl.className = 'regime-badge ' + regime.class;
+
+            document.getElementById('volatility').textContent = formatPercent(data.volatility);
+            document.getElementById('momentum').textContent = formatPercent(data.momentum);
+            document.getElementById('rsi').textContent = data.rsi.toFixed(1);
+            document.getElementById('atr').textContent = formatCurrency(data.features.atr);
+
+            const posSize = data.position_size * 100;
+            document.getElementById('position-size-text').textContent = posSize.toFixed(1) + '%';
+            document.getElementById('position-bar').style.width = posSize + '%';
+
+            document.getElementById('stop-loss').textContent = formatCurrency(data.stop_loss);
+            document.getElementById('take-profit').textContent = formatCurrency(data.take_profit);
+
+            document.getElementById('sma50').textContent = formatCurrency(data.features.sma_50);
+            document.getElementById('sma200').textContent = formatCurrency(data.features.sma_200);
+            document.getElementById('drawdown').textContent = formatPercent(data.features.drawdown);
+            document.getElementById('volume-ratio').textContent = data.features.volume_ratio.toFixed(2) + 'x';
+            document.getElementById('beta').textContent = data.features.beta.toFixed(2);
+
+            const trendEl = document.getElementById('trend');
+            if (data.features.sma_50 > data.features.sma_200) {
+                trendEl.textContent = 'Alta';
+                trendEl.className = 'metric-value positive';
+            } else {
+                trendEl.textContent = 'Baixa';
+                trendEl.className = 'metric-value negative';
+            }
+        }
+
+        async function runBacktest() {
+            const ticker = document.getElementById('ticker').value.trim().toUpperCase();
+            if (!ticker) {
+                showError('Por favor, digite um ticker valido.');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_BASE}/backtest?ticker=${ticker}&strategy=momentum`);
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erro ao executar backtest');
+                }
+
+                const data = await response.json();
+                displayBacktest(data);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        function displayBacktest(data) {
+            hideLoading();
+            document.getElementById('results').style.display = 'grid';
+            document.getElementById('backtest-card').style.display = 'block';
+
+            document.getElementById('strategy-name').textContent = data.strategy;
+            
+            const cagrEl = document.getElementById('cagr');
+            cagrEl.textContent = formatPercent(data.metrics.cagr);
+            cagrEl.className = 'metric-value ' + (data.metrics.cagr >= 0 ? 'positive' : 'negative');
+
+            const returnEl = document.getElementById('total-return');
+            returnEl.textContent = formatPercent(data.metrics.total_return);
+            returnEl.className = 'metric-value ' + (data.metrics.total_return >= 0 ? 'positive' : 'negative');
+
+            document.getElementById('sharpe').textContent = data.metrics.sharpe_ratio.toFixed(2);
+            document.getElementById('sortino').textContent = data.metrics.sortino_ratio.toFixed(2);
+            document.getElementById('max-dd').textContent = formatPercent(data.metrics.max_drawdown);
+            document.getElementById('calmar').textContent = data.metrics.calmar_ratio.toFixed(2);
+            document.getElementById('win-rate').textContent = formatPercent(data.metrics.win_rate);
+            document.getElementById('total-trades').textContent = data.metrics.total_trades;
+        }
+
+        async function generateReport() {
+            const ticker = document.getElementById('ticker').value.trim().toUpperCase();
+            if (!ticker) {
+                showError('Por favor, digite um ticker valido.');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_BASE}/report?ticker=${ticker}`);
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erro ao gerar relatorio');
+                }
+
+                const data = await response.json();
+                hideLoading();
+                
+                const blob = new Blob([data.report], { type: 'text/markdown' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `relatorio_${ticker}.md`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                alert('Relatorio gerado com sucesso! O download foi iniciado.');
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        document.getElementById('ticker').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                analyzeStock();
+            }
+        });
+    </script>
+</body>
+</html>

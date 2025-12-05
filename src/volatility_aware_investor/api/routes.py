@@ -10,8 +10,10 @@ Endpoints:
 
 from datetime import datetime, timedelta
 from typing import Optional, Dict, Any
+from pathlib import Path
 from fastapi import FastAPI, Query, HTTPException
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi.responses import JSONResponse, FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -80,9 +82,31 @@ class ReportResponse(BaseModel):
     summary: Dict[str, Any]
 
 
-@app.get("/")
-async def root() -> Dict[str, str]:
-    """API root endpoint."""
+STATIC_DIR = Path(__file__).parent.parent.parent.parent / "static"
+
+
+@app.get("/", response_class=HTMLResponse)
+async def root():
+    """Serve the main application interface."""
+    html_file = STATIC_DIR / "index.html"
+    if html_file.exists():
+        return HTMLResponse(content=html_file.read_text(), status_code=200)
+    return HTMLResponse(
+        content="""
+        <html>
+        <body>
+        <h1>VolatilityAwareInvestor API</h1>
+        <p>API is running. Visit <a href="/docs">/docs</a> for documentation.</p>
+        </body>
+        </html>
+        """,
+        status_code=200
+    )
+
+
+@app.get("/api")
+async def api_info() -> Dict[str, str]:
+    """API info endpoint."""
     return {
         "name": "VolatilityAwareInvestor API",
         "version": "1.0.0",
