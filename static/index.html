@@ -134,9 +134,10 @@
         }
 
         .compare-section {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 20px;
-            margin-top: 10px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(0, 212, 255, 0.05));
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
         }
 
         .compare-toggle {
@@ -1002,30 +1003,6 @@
                 <span class="quick-ticker" onclick="setTicker('VALE3.SA')">VALE3.SA</span>
             </div>
 
-            <div class="compare-section">
-                <label class="compare-toggle">
-                    <input type="checkbox" id="compare-toggle" onchange="toggleCompare()">
-                    <span class="toggle-switch"></span>
-                    <span class="compare-label">Comparar com Benchmarks</span>
-                </label>
-
-                <div class="compare-inputs" id="compare-inputs">
-                    <div class="benchmarks-container" id="benchmarks-container"></div>
-                    
-                    <div class="add-benchmark-wrapper">
-                        <input type="text" id="benchmark-input" placeholder="Ex: ^GSPC" onkeypress="handleBenchmarkKeypress(event)">
-                        <button class="btn-add-benchmark" onclick="addBenchmark()">+ Adicionar</button>
-                    </div>
-
-                    <div class="quick-benchmarks">
-                        <span class="quick-bench" onclick="addQuickBenchmark('^GSPC')">S&P 500</span>
-                        <span class="quick-bench" onclick="addQuickBenchmark('^BVSP')">IBOVESPA</span>
-                        <span class="quick-bench" onclick="addQuickBenchmark('^IXIC')">NASDAQ</span>
-                        <span class="quick-bench" onclick="addQuickBenchmark('^DJI')">DOW JONES</span>
-                        <span class="quick-bench" onclick="addQuickBenchmark('^RUT')">RUSSELL 2000</span>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <div class="loading" id="loading">
@@ -1383,6 +1360,36 @@
                     </div>
                     <div style="font-size: 0.7rem; color: #666; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Historico</div>
                     <div id="earnings-history" style="max-height: 120px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                Comparacao de Ativos
+            </div>
+            
+            <div class="compare-section" style="margin-bottom: 30px;">
+                <label class="compare-toggle">
+                    <input type="checkbox" id="compare-toggle" onchange="toggleCompare()">
+                    <span class="toggle-switch"></span>
+                    <span class="compare-label">Comparar com Benchmarks</span>
+                </label>
+
+                <div class="compare-inputs" id="compare-inputs">
+                    <div class="benchmarks-container" id="benchmarks-container"></div>
+                    
+                    <div class="add-benchmark-wrapper">
+                        <input type="text" id="benchmark-input" placeholder="Ex: ^GSPC" onkeypress="handleBenchmarkKeypress(event)">
+                        <button class="btn-add-benchmark" onclick="addBenchmark()">+ Adicionar</button>
+                    </div>
+
+                    <div class="quick-benchmarks">
+                        <span class="quick-bench" onclick="addQuickBenchmark('^GSPC')">S&P 500</span>
+                        <span class="quick-bench" onclick="addQuickBenchmark('^BVSP')">IBOVESPA</span>
+                        <span class="quick-bench" onclick="addQuickBenchmark('^IXIC')">NASDAQ</span>
+                        <span class="quick-bench" onclick="addQuickBenchmark('^DJI')">DOW JONES</span>
+                        <span class="quick-bench" onclick="addQuickBenchmark('^RUT')">RUSSELL 2000</span>
+                    </div>
                 </div>
             </div>
 
