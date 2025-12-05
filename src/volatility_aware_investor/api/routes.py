@@ -95,6 +95,29 @@ class ComparisonData(BaseModel):
     period_returns: Dict[str, Any]
 
 
+class BenchmarkAnalysis(BaseModel):
+    """Complete benchmark analysis data."""
+    ticker: str
+    name: str
+    current_price: float
+    total_return: float
+    volatility: Optional[float] = None
+    momentum: Optional[float] = None
+    rsi: Optional[float] = None
+    sharpe_ratio: Optional[float] = None
+    sortino_ratio: Optional[float] = None
+    max_drawdown: Optional[float] = None
+    var_95: Optional[float] = None
+    beta: Optional[float] = None
+    sector: Optional[str] = None
+    pe_ratio: Optional[float] = None
+    dividend_yield: Optional[float] = None
+    market_cap: Optional[float] = None
+    correlation_with_ticker: float
+    outperformance: float
+    period_returns: Dict[str, float] = {}
+
+
 class SignalRationale(BaseModel):
     """Signal explanation."""
     reasons: List[str]
@@ -211,6 +234,7 @@ class AnalysisResponse(BaseModel):
     macro_context: MacroContext
     fundamentals: Fundamentals
     comparison: Optional[ComparisonData] = None
+    benchmarks_analysis: List[BenchmarkAnalysis] = []
     signal_rationale: SignalRationale
     company_profile: Optional[CompanyProfile] = None
     analyst_recommendations: Optional[AnalystRecommendations] = None
@@ -288,13 +312,77 @@ def safe_float(value, default=0.0):
         return default
 
 
+def analyze_single_benchmark(bench_ticker: str, main_df: pd.DataFrame, start: str, end: str) -> Optional[BenchmarkAnalysis]:
+    """Analyze a single benchmark with complete metrics."""
+    try:
+        bench_df = data_provider.fetch_ohlcv(bench_ticker, start, end)
+        if bench_df.empty:
+            return None
+        
+        bench_df = feature_calculator.calculate_all_features(bench_df)
+        bench_info = data_provider.get_info(bench_ticker)
+        
+        price_col = "Adj Close" if "Adj Close" in bench_df.columns else "Close"
+        bench_price = float(bench_df[price_col].iloc[-1])
+        bench_last = bench_df.iloc[-1]
+        
+        main_price_col = "Adj Close" if "Adj Close" in main_df.columns else "Close"
+        main_returns = main_df[main_price_col].pct_change().dropna()
+        bench_returns = bench_df[price_col].pct_change().dropna()
+        
+        common_index = main_returns.index.intersection(bench_returns.index)
+        if len(common_index) > 10:
+            correlation = float(main_returns.loc[common_index].corr(bench_returns.loc[common_index]))
+        else:
+            correlation = 0.0
+        
+        total_return_main = (main_df[main_price_col].iloc[-1] / main_df[main_price_col].iloc[0] - 1)
+        total_return_bench = (bench_df[price_col].iloc[-1] / bench_df[price_col].iloc[0] - 1)
+        outperformance = total_return_main - total_return_bench
+        
+        period_returns = {}
+        for days, label in [(5, "1w"), (21, "1m"), (63, "3m"), (126, "6m"), (252, "1y")]:
+            if len(bench_df) > days:
+                period_ret = (bench_df[price_col].iloc[-1] / bench_df[price_col].iloc[-days] - 1)
+                period_returns[label] = safe_float(period_ret, 0)
+        
+        max_drawdown = None
+        if "drawdown" in bench_df.columns:
+            max_drawdown = safe_float(bench_df["drawdown"].min(), None)
+        
+        return BenchmarkAnalysis(
+            ticker=bench_ticker,
+            name=bench_info.get("shortName", bench_info.get("longName", bench_ticker)),
+            current_price=bench_price,
+            total_return=safe_float(total_return_bench, 0),
+            volatility=safe_float(bench_last.get("volatility_20d"), None),
+            momentum=safe_float(bench_last.get("momentum"), None),
+            rsi=safe_float(bench_last.get("rsi"), None),
+            sharpe_ratio=safe_float(bench_last.get("sharpe_ratio"), None),
+            sortino_ratio=safe_float(bench_last.get("sortino_ratio"), None),
+            max_drawdown=max_drawdown,
+            var_95=safe_float(bench_last.get("var_95"), None),
+            beta=safe_float(bench_info.get("beta"), None),
+            sector=bench_info.get("sector"),
+            pe_ratio=safe_float(bench_info.get("trailingPE"), None),
+            dividend_yield=safe_float(bench_info.get("dividendYield"), None),
+            market_cap=safe_float(bench_info.get("marketCap"), None),
+            correlation_with_ticker=safe_float(correlation, 0),
+            outperformance=safe_float(outperformance, 0),
+            period_returns=period_returns
+        )
+    except Exception as e:
+        logger.warning(f"Could not analyze benchmark {bench_ticker}: {e}")
+        return None
+
+
 @app.get("/analyze", response_model=AnalysisResponse)
 async def analyze_ticker(
     ticker: str = Query(..., description="Stock ticker symbol (e.g., AAPL, PETR4.SA)"),
     start: Optional[str] = Query(None, description="Start date (YYYY-MM-DD)"),
     end: Optional[str] = Query(None, description="End date (YYYY-MM-DD)"),
     strategy: str = Query("momentum", description="Strategy: momentum or ensemble"),
-    benchmark: Optional[str] = Query(None, description="Benchmark for comparison (e.g., ^GSPC, ^BVSP, AAPL)")
+    benchmark: Optional[str] = Query(None, description="Benchmarks for comparison, comma-separated (e.g., ^GSPC,^BVSP,AAPL)")
 ) -> AnalysisResponse:
     """
     Analyze a stock ticker with enhanced metrics.
@@ -312,11 +400,15 @@ async def analyze_ticker(
         
         df = data_provider.fetch_ohlcv(ticker, start, end)
         
-        benchmark_ticker = benchmark or config.default_benchmark
+        benchmark_tickers = []
+        if benchmark:
+            benchmark_tickers = [b.strip() for b in benchmark.split(",") if b.strip()]
+        
+        primary_benchmark = benchmark_tickers[0] if benchmark_tickers else config.default_benchmark
         benchmark_data = None
         benchmark_returns = None
         try:
-            benchmark_data = data_provider.fetch_benchmark(benchmark_ticker, start, end)
+            benchmark_data = data_provider.fetch_benchmark(primary_benchmark, start, end)
             benchmark_returns = benchmark_data["Adj Close"].pct_change() if "Adj Close" in benchmark_data else benchmark_data["Close"].pct_change()
             feature_calculator.benchmark_returns = benchmark_returns
         except Exception as e:
@@ -363,13 +455,19 @@ async def analyze_ticker(
                         "outperformance": safe_float(vals.get("outperformance", 0))
                     }
                 comparison_data = ComparisonData(
-                    benchmark_ticker=benchmark_ticker,
+                    benchmark_ticker=primary_benchmark,
                     total_return_ticker=safe_float(comparison_result["total_return"]["ticker"], 0),
                     total_return_benchmark=safe_float(comparison_result["total_return"]["benchmark"], 0),
                     outperformance=safe_float(comparison_result["total_return"]["outperformance"], 0),
                     correlation=safe_float(comparison_result["correlation"], 0),
                     period_returns=sanitized_period_returns
                 )
+        
+        benchmarks_analysis_list = []
+        for bench_ticker in benchmark_tickers:
+            bench_analysis = analyze_single_benchmark(bench_ticker, df, start, end)
+            if bench_analysis:
+                benchmarks_analysis_list.append(bench_analysis)
         
         return AnalysisResponse(
             ticker=ticker,
@@ -425,6 +523,7 @@ async def analyze_ticker(
                 ebitda=safe_float(stock_info.get("ebitda"), None)
             ),
             comparison=comparison_data,
+            benchmarks_analysis=benchmarks_analysis_list,
             signal_rationale=SignalRationale(
                 reasons=rationale["reasons"],
                 score=int(rationale["score"]),
