@@ -1,0 +1,43 @@
+Olá Replit/Dev — quero que você desenvolva um projeto Python completo chamado **VolatilityAwareInvestor**.  
+Resumo: é um programa que consome dados do Yahoo Finance (via `yfinance`), analisa ações em mercados voláteis, gera sinais e um relatório econômico e de investimento automatizado, faz backtests e fornece recomendações de posição (tamanho, stop, target). O sistema deve ser modular, testável e pronto para rodar em Replit. Forneça código completo, documentação README e scripts para rodar localmente/na Replit.
+
+**Requisitos principais (entregáveis):**
+1. Pipeline ETL: coleta de OHLCV por ticker, ajuste por splits/dividends, salvamento local (CSV) e cache.
+2. Feature engineering: retornos (simples e log), volatilidades (20/60/120), ATR(14), médias móveis (50/200), momentum(21), drawdown, beta relativo a benchmark, volume médio.
+3. Detecção de regime: implementar um detector de regime (HMM ou KMeans em features de volatilidade/retorno) que rotule os períodos (ex.: alta-vol, baixa-vol, tendência).
+4. Estratégia de decisão: implementar pelo menos duas estratégias:
+   - Momentum + Volatility Targeting (sinal long/short/flat + position sizing por volatilidade).
+   - Regime-aware ensemble (troca de estratégia por regime: momentum em tendência, mean-reversion em baixa-vol).
+5. Backtester: simulação com custos (comissão fixa e slippage percentual), cálculo de métricas: CAGR, volatilidade anual, Sharpe, Sortino, Max Drawdown, Calmar, Hit Rate, Turnover, CVaR 95%.
+6. Relatório automático: gerar relatório em texto (Markdown) com:
+   - resumo executivo,
+   - análise econômica da ação (fundamentos básicos quando disponível),
+   - métricas quantitativas,
+   - recomendação de posição (tamanho %), stop (ex.: 2*ATR) e target,
+   - cenários (base/otimista/pessimista) e gráfico (preço + sinais + posição).
+7. CLI simples e uma pequena API REST (FastAPI) com endpoints para:
+   - /analyze?ticker=XXX&start=YYYY-MM-DD&end=YYYY-MM-DD
+   - /backtest?ticker=XXX&strategy=momentum
+   - /report?ticker=XXX
+   Retornar JSON e salvar relatório Markdown/HTML.
+8. Testes unitários básicos (pytest) cobrindo: coleta, features, sinal, backtest.
+9. README com instruções de uso (rodar local/Replit), variáveis de ambiente, limitações e próximos passos.
+
+**Regras/constraints importantes:**
+- Usar `yfinance` para dados. Permitir fácil troca por outro provider (abstração).
+- Incluir custos de transação e evitar overfitting (walk-forward/backtest rolling).
+- Código claro, com tipos (type hints) e docstrings.
+- Produzir logs (logging) e tratar erros (ex.: ticker inválido, sem dados).
+- Fornecer exemplo rodando com `PETR4.SA` (ou `AAPL`) como demo.
+- Não usar credenciais públicas no repositório. Variáveis sensíveis via ENV.
+
+**Stack sugerido:**
+Python 3.10+, FastAPI, yfinance, pandas, numpy, scikit-learn, hmmlearn (opcional), pyfolio/empyrical (ou empyrical), pyportfolioopt (opcional), matplotlib, plotly (opcional), pytest.
+
+**Entrega pedida:**
+- Repositório com código, README, exemplos, e endpoint funcionando no Replit.
+- Notebook demo (`notebooks/demo.ipynb`) que roda pipeline para 1 ticker e gera relatório.
+- Instrução: como testar no Replit e como configurar env vars.
+
+Comece gerando toda a estrutura de pastas, `requirements.txt`, scripts de inicialização (`main.py`, `api.py`), e implementando os módulos em ordem: data -> features -> regime -> strategies -> backtest -> report -> api -> tests.  
+Obrigado.  
