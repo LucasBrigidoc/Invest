@@ -1642,6 +1642,120 @@
                 </div>
             </div>
 
+            <div class="section-title" id="ai-analysis-section-title" style="display: none;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                Analise Inteligente (IA)
+            </div>
+            <div id="ai-analysis-container" style="display: none;">
+                <div class="section-grid section-grid-2">
+                    <div class="card" style="border: 2px solid rgba(124, 58, 237, 0.3); background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(0, 212, 255, 0.05));">
+                        <div class="card-header">
+                            <span class="card-title">Recomendacao da IA</span>
+                            <span class="signal-badge" id="ai-recommendation-badge">-</span>
+                        </div>
+                        <div style="margin-bottom: 18px;">
+                            <div style="font-size: 0.8rem; color: #888; margin-bottom: 8px;">CONFIANCA</div>
+                            <span id="ai-confidence" class="regime-badge" style="font-size: 1rem;">-</span>
+                        </div>
+                        <div style="margin-bottom: 18px;">
+                            <div style="font-size: 0.8rem; color: #888; margin-bottom: 8px;">HORIZONTE DE INVESTIMENTO</div>
+                            <span id="ai-horizon" style="font-size: 1rem; color: #fff; font-weight: 600;">-</span>
+                        </div>
+                        <div style="margin-bottom: 18px;">
+                            <div style="font-size: 0.8rem; color: #888; margin-bottom: 8px;">ALOCACAO SUGERIDA</div>
+                            <span id="ai-allocation" style="font-size: 1rem; color: #fff; font-weight: 600;">-</span>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <div style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">RESUMO DA IA</div>
+                            <p id="ai-summary" style="color: #e0e0e0; font-size: 0.95rem; line-height: 1.6; margin: 0;">-</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Justificativa</span>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+                            <p id="ai-reasoning" style="color: #e0e0e0; font-size: 0.9rem; line-height: 1.7; margin: 0;">-</p>
+                        </div>
+                        <div class="metric-grid">
+                            <div class="metric">
+                                <div class="metric-label">Estrategia</div>
+                                <div class="metric-value" id="ai-strategy" style="font-size: 0.85rem;">-</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-label">Perspectiva</div>
+                                <div class="metric-value" id="ai-outlook" style="font-size: 0.85rem;">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-grid section-grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title" style="color: #6ee7b7;">Pontos Fortes</span>
+                        </div>
+                        <ul id="ai-strengths" class="reasons-list" style="border-left-color: #10b981;"></ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title" style="color: #fca5a5;">Riscos Principais</span>
+                        </div>
+                        <ul id="ai-risks" class="reasons-list" style="border-left-color: #ef4444;"></ul>
+                    </div>
+                </div>
+
+                <div class="card card-full" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <span class="card-title" style="color: #a78bfa;">Acoes Complementares para o Portfolio</span>
+                    </div>
+                    <div id="ai-complementary-stocks" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;"></div>
+                </div>
+            </div>
+
+            <div class="section-title" id="ai-comparison-section-title" style="display: none;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Comparacao Inteligente (IA)
+            </div>
+            <div id="ai-comparison-container" style="display: none;">
+                <div class="section-grid section-grid-4" style="margin-bottom: 20px;">
+                    <div class="card" style="text-align: center; border: 2px solid rgba(0, 212, 255, 0.3);">
+                        <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 8px;">Melhor Geral</div>
+                        <div id="ai-best-overall" style="font-size: 1.3rem; font-weight: 700; color: #00d4ff;">-</div>
+                    </div>
+                    <div class="card" style="text-align: center; border: 2px solid rgba(16, 185, 129, 0.3);">
+                        <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 8px;">Melhor p/ Crescimento</div>
+                        <div id="ai-best-growth" style="font-size: 1.3rem; font-weight: 700; color: #6ee7b7;">-</div>
+                    </div>
+                    <div class="card" style="text-align: center; border: 2px solid rgba(251, 191, 36, 0.3);">
+                        <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 8px;">Melhor p/ Renda</div>
+                        <div id="ai-best-income" style="font-size: 1.3rem; font-weight: 700; color: #fcd34d;">-</div>
+                    </div>
+                    <div class="card" style="text-align: center; border: 2px solid rgba(124, 58, 237, 0.3);">
+                        <div style="font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 8px;">Melhor p/ Estabilidade</div>
+                        <div id="ai-best-stability" style="font-size: 1.3rem; font-weight: 700; color: #a78bfa;">-</div>
+                    </div>
+                </div>
+
+                <div class="card card-full">
+                    <div class="card-header">
+                        <span class="card-title">Analise Comparativa Detalhada</span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 18px; border-radius: 10px; margin-bottom: 20px;">
+                        <p id="ai-detailed-comparison" style="color: #e0e0e0; font-size: 0.95rem; line-height: 1.7; margin: 0;">-</p>
+                    </div>
+
+                    <div style="font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 12px;">Analise por Cenario</div>
+                    <div id="ai-scenario-analysis" style="display: grid; gap: 12px; margin-bottom: 20px;"></div>
+
+                    <div style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(0, 212, 255, 0.1)); padding: 20px; border-radius: 12px; border: 1px solid rgba(124, 58, 237, 0.3);">
+                        <div style="font-size: 0.85rem; color: #a78bfa; text-transform: uppercase; margin-bottom: 10px; font-weight: 600;">Veredito Final da IA</div>
+                        <p id="ai-final-verdict" style="color: #fff; font-size: 1rem; line-height: 1.7; margin: 0;">-</p>
+                    </div>
+                </div>
+            </div>
+
             <div class="section-title" id="comparison-section-title" style="display: none;">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                 Comparacao Lado a Lado
@@ -2142,6 +2256,118 @@
                 } else {
                     historyEl.innerHTML = '<div style="color: #666; text-align: center; padding: 15px;">Historico nao disponivel</div>';
                 }
+            }
+
+            if (data.ai_analysis && data.ai_analysis.available) {
+                document.getElementById('ai-analysis-section-title').style.display = 'flex';
+                document.getElementById('ai-analysis-container').style.display = 'block';
+                
+                const ai = data.ai_analysis;
+                const rec = ai.recommendation;
+                
+                const recBadge = document.getElementById('ai-recommendation-badge');
+                if (rec.should_invest) {
+                    recBadge.textContent = 'INVESTIR';
+                    recBadge.className = 'signal-badge signal-long';
+                } else {
+                    recBadge.textContent = 'NAO INVESTIR';
+                    recBadge.className = 'signal-badge signal-short';
+                }
+                
+                const confEl = document.getElementById('ai-confidence');
+                confEl.textContent = rec.confidence;
+                if (rec.confidence === 'ALTA') {
+                    confEl.className = 'regime-badge regime-low';
+                } else if (rec.confidence === 'MEDIA') {
+                    confEl.className = 'regime-badge regime-trending';
+                } else {
+                    confEl.className = 'regime-badge regime-high';
+                }
+                
+                document.getElementById('ai-horizon').textContent = rec.investment_horizon || '-';
+                document.getElementById('ai-allocation').textContent = rec.suggested_allocation || '-';
+                document.getElementById('ai-summary').textContent = ai.summary || '-';
+                document.getElementById('ai-reasoning').textContent = rec.reasoning || '-';
+                document.getElementById('ai-strategy').textContent = ai.portfolio_strategy || '-';
+                document.getElementById('ai-outlook').textContent = ai.market_outlook || '-';
+                
+                const strengthsEl = document.getElementById('ai-strengths');
+                strengthsEl.innerHTML = '';
+                if (rec.key_strengths && rec.key_strengths.length > 0) {
+                    rec.key_strengths.forEach(s => {
+                        const li = document.createElement('li');
+                        li.textContent = s;
+                        li.style.borderLeftColor = '#10b981';
+                        strengthsEl.appendChild(li);
+                    });
+                }
+                
+                const risksEl = document.getElementById('ai-risks');
+                risksEl.innerHTML = '';
+                if (rec.key_risks && rec.key_risks.length > 0) {
+                    rec.key_risks.forEach(r => {
+                        const li = document.createElement('li');
+                        li.textContent = r;
+                        li.style.borderLeftColor = '#ef4444';
+                        risksEl.appendChild(li);
+                    });
+                }
+                
+                const compStocksEl = document.getElementById('ai-complementary-stocks');
+                compStocksEl.innerHTML = '';
+                if (ai.complementary_stocks && ai.complementary_stocks.length > 0) {
+                    ai.complementary_stocks.forEach(stock => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid rgba(124, 58, 237, 0.2);';
+                        div.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-weight: 700; color: #a78bfa; font-size: 1.1rem;">${stock.ticker}</span>
+                                <span class="sector-badge">${stock.sector}</span>
+                            </div>
+                            <div style="font-size: 0.9rem; color: #fff; margin-bottom: 6px;">${stock.name}</div>
+                            <div style="font-size: 0.8rem; color: #6ee7b7; margin-bottom: 6px;">${stock.correlation_benefit}</div>
+                            <div style="font-size: 0.8rem; color: #888;">${stock.reason}</div>
+                        `;
+                        compStocksEl.appendChild(div);
+                    });
+                } else {
+                    compStocksEl.innerHTML = '<div style="color: #666; text-align: center; padding: 20px;">Nenhuma recomendacao disponivel</div>';
+                }
+            } else {
+                document.getElementById('ai-analysis-section-title').style.display = 'none';
+                document.getElementById('ai-analysis-container').style.display = 'none';
+            }
+            
+            if (data.ai_comparison && data.ai_comparison.available) {
+                document.getElementById('ai-comparison-section-title').style.display = 'flex';
+                document.getElementById('ai-comparison-container').style.display = 'block';
+                
+                const comp = data.ai_comparison;
+                
+                document.getElementById('ai-best-overall').textContent = comp.best_overall || '-';
+                document.getElementById('ai-best-growth').textContent = comp.best_for_growth || '-';
+                document.getElementById('ai-best-income').textContent = comp.best_for_income || '-';
+                document.getElementById('ai-best-stability').textContent = comp.best_for_stability || '-';
+                document.getElementById('ai-detailed-comparison').textContent = comp.detailed_comparison || '-';
+                document.getElementById('ai-final-verdict').textContent = comp.final_verdict || '-';
+                
+                const scenarioEl = document.getElementById('ai-scenario-analysis');
+                scenarioEl.innerHTML = '';
+                if (comp.scenario_analysis && comp.scenario_analysis.length > 0) {
+                    comp.scenario_analysis.forEach(s => {
+                        const div = document.createElement('div');
+                        div.style.cssText = 'display: grid; grid-template-columns: 1fr auto 2fr; gap: 15px; padding: 12px 15px; background: rgba(0,0,0,0.25); border-radius: 8px; align-items: center;';
+                        div.innerHTML = `
+                            <span style="font-weight: 600; color: #fff;">${s.scenario}</span>
+                            <span style="font-weight: 700; color: #00d4ff; font-size: 1.1rem;">${s.best_stock}</span>
+                            <span style="color: #888; font-size: 0.9rem;">${s.reason}</span>
+                        `;
+                        scenarioEl.appendChild(div);
+                    });
+                }
+            } else {
+                document.getElementById('ai-comparison-section-title').style.display = 'none';
+                document.getElementById('ai-comparison-container').style.display = 'none';
             }
 
         }

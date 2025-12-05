@@ -26,6 +26,7 @@ from ..strategies.momentum import MomentumVolatilityStrategy
 from ..strategies.regime_ensemble import RegimeEnsembleStrategy
 from ..backtest.engine import BacktestEngine
 from ..report.generator import ReportGenerator
+from ..ai.gemini_service import gemini_service
 from ..utils.logger import get_logger
 from ..utils.config import config
 
@@ -221,6 +222,55 @@ class NewsArticle(BaseModel):
     type: Optional[str] = None
 
 
+class AIComplementaryStock(BaseModel):
+    """AI-recommended complementary stock."""
+    ticker: str
+    name: str
+    sector: str
+    correlation_benefit: str
+    reason: str
+
+
+class AIInvestmentRecommendation(BaseModel):
+    """AI-generated investment recommendation."""
+    should_invest: bool
+    confidence: str
+    reasoning: str
+    key_strengths: List[str]
+    key_risks: List[str]
+    investment_horizon: str
+    suggested_allocation: str
+
+
+class AIAnalysis(BaseModel):
+    """Complete AI analysis for a stock."""
+    recommendation: Optional[AIInvestmentRecommendation] = None
+    complementary_stocks: List[AIComplementaryStock] = []
+    portfolio_strategy: Optional[str] = None
+    market_outlook: Optional[str] = None
+    summary: Optional[str] = None
+    available: bool = False
+
+
+class AIComparisonScenario(BaseModel):
+    """AI comparison scenario analysis."""
+    scenario: str
+    best_stock: str
+    reason: str
+
+
+class AIComparisonResult(BaseModel):
+    """AI comparison result for multiple stocks."""
+    best_overall: Optional[str] = None
+    best_for_growth: Optional[str] = None
+    best_for_income: Optional[str] = None
+    best_for_stability: Optional[str] = None
+    detailed_comparison: Optional[str] = None
+    scenario_analysis: List[AIComparisonScenario] = []
+    final_verdict: Optional[str] = None
+    available: bool = False
+
+
 class AnalysisResponse(BaseModel):
     """Enhanced response model for analysis endpoint."""
     ticker: str
@@ -245,6 +295,8 @@ class AnalysisResponse(BaseModel):
     price_targets: Optional[PriceTargets] = None
     earnings_data: Optional[EarningsData] = None
     news: List[NewsArticle] = []
+    ai_analysis: Optional[AIAnalysis] = None
+    ai_comparison: Optional[AIComparisonResult] = None
 
 
 class BacktestResponse(BaseModel):
@@ -585,6 +637,141 @@ async def analyze_ticker(
             ),
             news=[NewsArticle(**n) for n in news_data]
         )
+        
+        ai_analysis_data = None
+        ai_comparison_data = None
+        
+        if gemini_service.is_available():
+            analysis_dict = {
+                "ticker": ticker,
+                "current_price": float(current_price),
+                "signal": recommendation.signal.name,
+                "position_size": float(recommendation.position_size),
+                "stop_loss": float(recommendation.stop_loss) if recommendation.stop_loss else None,
+                "take_profit": float(recommendation.take_profit) if recommendation.take_profit else None,
+                "regime": current_regime_name,
+                "volatility": safe_float(last.get("volatility_20d", 0)),
+                "momentum": safe_float(last.get("momentum", 0)),
+                "rsi": safe_float(last.get("rsi", 50), 50),
+                "risk_metrics": {
+                    "var_95": safe_float(last.get("var_95"), None),
+                    "sharpe_ratio": safe_float(last.get("sharpe_ratio"), None),
+                    "sortino_ratio": safe_float(last.get("sortino_ratio"), None),
+                    "alpha": safe_float(last.get("alpha"), None)
+                },
+                "fundamentals": {
+                    "market_cap": safe_float(stock_info.get("marketCap"), None),
+                    "pe_ratio": safe_float(stock_info.get("trailingPE"), None),
+                    "pb_ratio": safe_float(stock_info.get("priceToBook"), None),
+                    "dividend_yield": safe_float(stock_info.get("dividendYield"), None),
+                    "sector": stock_info.get("sector"),
+                    "industry": stock_info.get("industry"),
+                    "beta": safe_float(stock_info.get("beta"), None),
+                    "profit_margin": safe_float(stock_info.get("profitMargins"), None),
+                    "roe": safe_float(stock_info.get("returnOnEquity"), None)
+                },
+                "macro_context": {
+                    "vix_current": safe_float(vix_data.get("current"), None),
+                    "vix_avg_20d": safe_float(vix_data.get("avg_20d"), None),
+                    "vix_regime": vix_data.get("regime", "unknown"),
+                    "market_regime": current_regime_name
+                },
+                "signal_rationale": rationale,
+                "company_profile": company_profile_data,
+                "analyst_recommendations": recommendations_data,
+                "price_targets": price_targets_data
+            }
+            
+            try:
+                ai_result = await gemini_service.analyze_single_stock(analysis_dict)
+                if ai_result:
+                    complementary = []
+                    for cs in ai_result.get("complementary_stocks", []):
+                        complementary.append(AIComplementaryStock(
+                            ticker=cs.get("ticker", ""),
+                            name=cs.get("name", ""),
+                            sector=cs.get("sector", ""),
+                            correlation_benefit=cs.get("correlation_benefit", ""),
+                            reason=cs.get("reason", "")
+                        ))
+                    
+                    ai_analysis_data = AIAnalysis(
+                        recommendation=AIInvestmentRecommendation(
+                            should_invest=ai_result.get("should_invest", False),
+                            confidence=ai_result.get("confidence", "BAIXA"),
+                            reasoning=ai_result.get("reasoning", ""),
+                            key_strengths=ai_result.get("key_strengths", []),
+                            key_risks=ai_result.get("key_risks", []),
+                            investment_horizon=ai_result.get("investment_horizon", ""),
+                            suggested_allocation=ai_result.get("suggested_allocation", "")
+                        ),
+                        complementary_stocks=complementary,
+                        portfolio_strategy=ai_result.get("portfolio_strategy"),
+                        market_outlook=ai_result.get("market_outlook"),
+                        summary=ai_result.get("summary"),
+                        available=True
+                    )
+            except Exception as e:
+                logger.warning(f"AI analysis failed: {e}")
+                ai_analysis_data = AIAnalysis(available=False)
+            
+            if benchmark_tickers and len(benchmarks_analysis_list) > 0:
+                try:
+                    stocks_for_comparison = [analysis_dict]
+                    for bench in benchmarks_analysis_list:
+                        bench_dict = {
+                            "ticker": bench.ticker,
+                            "current_price": bench.current_price,
+                            "signal": "N/A",
+                            "position_size": 0,
+                            "volatility": bench.volatility or 0,
+                            "momentum": bench.momentum or 0,
+                            "rsi": bench.rsi or 50,
+                            "risk_metrics": {
+                                "sharpe_ratio": bench.sharpe_ratio,
+                                "sortino_ratio": bench.sortino_ratio,
+                                "var_95": bench.var_95
+                            },
+                            "fundamentals": {
+                                "market_cap": bench.market_cap,
+                                "pe_ratio": bench.pe_ratio,
+                                "pb_ratio": bench.pb_ratio,
+                                "dividend_yield": bench.dividend_yield,
+                                "sector": bench.sector,
+                                "profit_margin": bench.profit_margin,
+                                "roe": bench.roe,
+                                "beta": bench.beta
+                            }
+                        }
+                        stocks_for_comparison.append(bench_dict)
+                    
+                    comparison_result = await gemini_service.compare_stocks(stocks_for_comparison)
+                    if comparison_result:
+                        scenarios = []
+                        for s in comparison_result.get("scenario_analysis", []):
+                            scenarios.append(AIComparisonScenario(
+                                scenario=s.get("scenario", ""),
+                                best_stock=s.get("best_stock", ""),
+                                reason=s.get("reason", "")
+                            ))
+                        
+                        ai_comparison_data = AIComparisonResult(
+                            best_overall=comparison_result.get("best_overall"),
+                            best_for_growth=comparison_result.get("best_for_growth"),
+                            best_for_income=comparison_result.get("best_for_income"),
+                            best_for_stability=comparison_result.get("best_for_stability"),
+                            detailed_comparison=comparison_result.get("detailed_comparison"),
+                            scenario_analysis=scenarios,
+                            final_verdict=comparison_result.get("final_verdict"),
+                            available=True
+                        )
+                except Exception as e:
+                    logger.warning(f"AI comparison failed: {e}")
+        
+        response.ai_analysis = ai_analysis_data
+        response.ai_comparison = ai_comparison_data
+        
+        return response
         
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

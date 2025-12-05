@@ -5,6 +5,7 @@ description = "Add your description here"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.123.9",
+    "google-genai>=1.53.0",
     "hmmlearn>=0.3.3",
     "jupyterlab>=4.5.0",
     "matplotlib>=3.10.7",
